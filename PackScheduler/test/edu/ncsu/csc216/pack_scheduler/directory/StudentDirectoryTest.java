@@ -1,0 +1,210 @@
+package edu.ncsu.csc216.pack_scheduler.directory;
+
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Scanner;
+
+import org.junit.Before;
+import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.pack_scheduler.user.Student;
+
+/**
+ * Tests StudentDirectory for invalid inputs and valid inputs for adding items into the 
+ * student directory. Uses private fields and also tests for exception messages.
+ * @author Sarah Heckman, Wesley Yu, Matthew West, Nikhil Vasudeva
+ */
+public class StudentDirectoryTest {
+	
+	/** Valid course records */
+	private final String validTestFile = "test-files/student_records.txt";
+	/** Test first name */
+	private static final String FIRST_NAME = "Stu";
+	/** Test last name */
+	private static final String LAST_NAME = "Dent";
+	/** Test id */
+	private static final String ID = "sdent";
+	/** Test email */
+	private static final String EMAIL = "sdent@ncsu.edu";
+	/** Test password */
+	private static final String PASSWORD = "pw";
+	/** Test max credits */
+	private static final int MAX_CREDITS = 15;
+	
+	/**
+	 * Resets course_records.txt for use in other tests.
+	 * @throws Exception if something fails during setup.
+	 */
+	@Before
+	public void setUp() throws Exception {		
+		//Reset student_records.txt so that it's fine for other needed tests
+		Path sourcePath = FileSystems.getDefault().getPath("test-files", "expected_full_student_records.txt");
+		Path destinationPath = FileSystems.getDefault().getPath("test-files", "student_records.txt");
+		try {
+			Files.deleteIfExists(destinationPath);
+			Files.copy(sourcePath, destinationPath);
+		} catch (IOException e) {
+			fail("Unable to reset files");
+		}
+	}
+
+	/**
+	 * Tests StudentDirectory() constructor. Tests if removeStudent will work if
+	 * there is nothing in the student directory. Checks to see that nothing is
+	 * modified.
+	 */
+	@Test
+	public void testStudentDirectory() {
+		//Test that the StudentDirectory is initialized to an empty list
+		StudentDirectory sd = new StudentDirectory();
+		assertFalse(sd.removeStudent("sesmith5"));
+		assertEquals(0, sd.getStudentDirectory().length);
+	}
+
+	/**
+	 * Tests StudentDirectory.testNewStudentDirectory(). Tests if loading students from file
+	 * works, and if getStudentDirectory returns the correct length.
+	 */
+	@Test
+	public void testNewStudentDirectory() {
+		//Test that if there are students in the directory, they 
+		//are removed after calling newStudentDirectory().
+		StudentDirectory sd = new StudentDirectory();
+		
+		sd.loadStudentsFromFile(validTestFile);
+		assertEquals(10, sd.getStudentDirectory().length);
+		
+		sd.newStudentDirectory();
+		assertEquals(0, sd.getStudentDirectory().length);
+	}
+
+	/**
+	 * Tests StudentDirectory.loadStudentsFromFile(). Tests Valid file for loading students,
+	 * and an exception for invalid files.
+	 */
+	@Test
+	public void testLoadStudentsFromFile() {
+		StudentDirectory sd = new StudentDirectory();
+				
+		//Test valid file
+		sd.loadStudentsFromFile(validTestFile);
+		assertEquals(10, sd.getStudentDirectory().length);
+	
+		//Tests invalid file
+		Exception exception = assertThrows(IllegalArgumentException.class, 
+				() -> sd.loadStudentsFromFile("InvalidTestFile.txt"));
+		assertEquals("Unable to read file InvalidTestFile.txt", exception.getMessage());
+	}
+
+	/**
+	 * Tests StudentDirectory.addStudent(). Checks to see if all fields are correctly 
+	 * set and returned using addStudent() and getStudentDirectory(). Also checks for exception message
+	 * when a field is null.
+	 */
+	@Test
+	public void testAddStudent() {
+		StudentDirectory sd = new StudentDirectory();
+		
+		//Test valid Student
+		sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, PASSWORD, PASSWORD, MAX_CREDITS);
+		String [][] studentDirectory = sd.getStudentDirectory();
+		assertEquals(1, studentDirectory.length);
+		assertEquals(FIRST_NAME, studentDirectory[0][0]);
+		assertEquals(LAST_NAME, studentDirectory[0][1]);
+		assertEquals(ID, studentDirectory[0][2]);
+		
+		// Tests invalid student
+		Exception exception = assertThrows(IllegalArgumentException.class, 
+				() -> sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, null, PASSWORD, MAX_CREDITS));
+		assertEquals("Invalid password", exception.getMessage());
+		Exception exception2 = assertThrows(IllegalArgumentException.class, 
+				() -> sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, "", PASSWORD, MAX_CREDITS));
+		assertEquals("Invalid password", exception2.getMessage());
+		Exception exception3 = assertThrows(IllegalArgumentException.class, 
+				() -> sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, PASSWORD, null, MAX_CREDITS));
+		assertEquals("Invalid password", exception3.getMessage());
+		Exception exception4 = assertThrows(IllegalArgumentException.class, 
+				() -> sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, PASSWORD, "", MAX_CREDITS));
+		assertEquals("Invalid password", exception4.getMessage());
+		Exception exception5 = assertThrows(IllegalArgumentException.class, 
+				() -> sd.addStudent(FIRST_NAME, LAST_NAME, ID, EMAIL, "123", PASSWORD, MAX_CREDITS));
+		assertEquals("Passwords do not match", exception5.getMessage());
+		Student st2 = new Student(FIRST_NAME, LAST_NAME, ID, EMAIL, PASSWORD, 10);
+		assertEquals(10, st2.getMaxCredits());
+		
+	}
+
+	/**
+	 * Tests StudentDirectory.removeStudent(). First loads a file into the directory
+	 *  and then tests if removeStudent works.
+	 */
+	@Test
+	public void testRemoveStudent() {
+		StudentDirectory sd = new StudentDirectory();
+				
+		//Add students and remove
+		sd.loadStudentsFromFile(validTestFile);
+		assertEquals(10, sd.getStudentDirectory().length);
+		assertTrue(sd.removeStudent("efrost"));
+		String [][] studentDirectory = sd.getStudentDirectory();
+		assertEquals(9, studentDirectory.length);
+		assertEquals("Zahir", studentDirectory[5][0]);
+		assertEquals("King", studentDirectory[5][1]);
+		assertEquals("zking", studentDirectory[5][2]);
+	}
+
+	/**
+	 * Tests StudentDirectory.saveStudentDirectory(). Attempts to save the file and then
+	 * checks if they are equal.
+	 */
+	@Test
+	public void testSaveStudentDirectory() {
+		StudentDirectory sd = new StudentDirectory();
+		
+		//Add a student
+		sd.addStudent("Zahir", "King", "zking", "orci.Donec@ametmassaQuisque.com", "pw", "pw", 15);
+		assertEquals(1, sd.getStudentDirectory().length);
+		sd.saveStudentDirectory("test-files/actual_student_records.txt");
+		checkFiles("test-files/expected_student_records.txt", "test-files/actual_student_records.txt");
+	}
+	
+	/**
+	 * Helper method to compare two files for the same contents
+	 * @param expFile expected output
+	 * @param actFile actual output
+	 */
+	private void checkFiles(String expFile, String actFile) {
+		try {
+			Scanner expScanner = new Scanner(new FileInputStream(expFile));
+			Scanner actScanner = new Scanner(new FileInputStream(actFile));
+			
+			while (expScanner.hasNextLine()) {
+				assertEquals(expScanner.nextLine(), actScanner.nextLine());
+			}
+			
+			expScanner.close();
+			actScanner.close();
+		} catch (IOException e) {
+			fail("Error reading files.");
+		}
+	}
+	/**
+	 * Tests the process of getting a student by their ID. Specifically, this tests by creating a new student, adding a student with the same info the directory, as well as some other filler students, then getting the real student back and comparing with the one built earlier.
+	 */
+	@Test
+	public void testGetStudentById() {
+		StudentDirectory sd = new StudentDirectory();
+		Student s1 = new Student("Zahir", "King", "zking", "orci.Donec@ametmassaQuisque.com", "MMlS+rEiw/l1nwKm2Vw3WLJGtP7iOZV7LU/uRuJhcMQ=", 15);
+		sd.addStudent("Zahir", "King", "zking", "orci.Donec@ametmassaQuisque.com", "pw", "pw", 15);
+		sd.addStudent("test", "name", "tname", "tname@ncsu.edu", "password", "password", 12);
+		assertEquals(s1, sd.getStudentById("zking"));
+		assertEquals(sd.getStudentById("cheese"), null);
+	}
+
+}

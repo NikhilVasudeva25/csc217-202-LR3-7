@@ -164,6 +164,11 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		return oldData;
 	}
 	
+	/**
+	 * Sets the capacity of the linkedabstractlist after doing error checking.
+	 * @param cap The capacity of the list to be set to.
+	 * @throws IllegalArgumentException if the cap is below zero, or if the cap is below the current size of the list.
+	 */
 	public void setCapacity(int cap) {
 		if(cap < 0 || cap < this.size) {
 			throw new IllegalArgumentException("Invalid capacity");

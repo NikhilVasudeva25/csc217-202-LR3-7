@@ -10,6 +10,8 @@ import java.util.AbstractList;
 public class LinkedAbstractList<E> extends AbstractList<E> {
 	/** The front node of the list */
 	private ListNode front;
+	/** The back node of the list */
+	private ListNode back;
 	/** the size of the list */
 	private int size;
 	/** the capacity of the list */
@@ -90,6 +92,11 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 			current.next = newNode;
 		}
 		size++;
+		ListNode temp = front;
+		while(temp.next != null) {
+			temp = temp.next;
+		}
+		back = temp;
 	}
 
 	/**
@@ -101,6 +108,11 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 	public boolean add(E element) {
 		try {
 			add(size, element);
+			ListNode temp = front;
+			while(temp.next != null) {
+				temp = temp.next;
+			}
+			back = temp;
 			return true;
 		} catch (Exception ignored) {
 			return false;
@@ -131,6 +143,11 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		E removedElement = current.next.data;
 		current.next = current.next.next;
 		size--;
+		ListNode temp = front;
+		while(temp.next != null) {
+			temp = temp.next;
+		}
+		back = temp;
 		return removedElement;
 	}
 	
@@ -161,6 +178,11 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		}
 		E oldData = current.data;
 		current.data = data;
+		ListNode temp = front;
+		while(temp.next != null) {
+			temp = temp.next;
+		}
+		back = temp;
 		return oldData;
 	}
 	
@@ -175,6 +197,7 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		}
 		this.capacity = cap;
 	}
+	
 	
 	
 	

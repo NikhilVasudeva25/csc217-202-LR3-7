@@ -7,7 +7,7 @@ package edu.ncsu.csc216.pack_scheduler.util;
  * This is the interface for the generic type Stack. The interface will be implemented by other classes.
  * There are default functions of the stack, including push, pop, and size.
  * @author wyu5, nvasude4, mdwest3
- *
+ * @param <E> Generic object stored in the elements of the stack.
  */
 public interface Stack<E> {
 	/**
@@ -24,7 +24,7 @@ public interface Stack<E> {
 	
 	/**
 	 * Checks if the stack is empty.
-	 * @return
+	 * @return If the stack is empty.
 	 */
 	boolean isEmpty();
 	

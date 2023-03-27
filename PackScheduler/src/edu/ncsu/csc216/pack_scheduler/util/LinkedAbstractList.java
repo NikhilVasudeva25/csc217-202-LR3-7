@@ -13,7 +13,7 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 	/** the size of the list */
 	private int size;
 	/** the capacity of the list */
-	private final int capacity;
+	private int capacity;
 	
 	/**
 	 * creates a new linked list with a maxsize of size
@@ -162,6 +162,13 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		E oldData = current.data;
 		current.data = data;
 		return oldData;
+	}
+	
+	public void setCapacity(int cap) {
+		if(cap < 0 || cap < this.size) {
+			throw new IllegalArgumentException("Invalid capacity");
+		}
+		this.capacity = cap;
 	}
 	
 	

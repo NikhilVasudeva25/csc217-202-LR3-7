@@ -54,8 +54,10 @@ public class CourseRoll {
     public void setEnrollmentCap(int enrollmentCap) {
         if (enrollmentCap < MIN_ENROLLMENT || enrollmentCap > MAX_ENROLLMENT)
             throw new IllegalArgumentException("Cannot create a course with roll greater than 250 or less than 10 students.");
-        if (getOpenSeats() - (this.enrollmentCap - enrollmentCap) >= 0)
+        if (getOpenSeats() - (this.enrollmentCap - enrollmentCap) >= 0) {
+        	roll.setCapacity(enrollmentCap);
             this.enrollmentCap = enrollmentCap;
+        }
         else
             throw new IllegalArgumentException("Cannot lower enrollment cap below currently enrolled students.");
     }

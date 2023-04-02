@@ -22,8 +22,8 @@ public class LinkedQueueTest {
 	 * Tests the constructor in LinkedQueue
 	 */
 	@Test
-	public void testArrayQueue() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(2);
+	public void testLinkedQueue() {
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(2);
 		assertEquals(0, temp.size());
 	}
 	/**
@@ -31,7 +31,7 @@ public class LinkedQueueTest {
 	 */
 	@Test
 	public void testEnqueue() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(2);
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(2);
 		temp.enqueue(5);
 		temp.enqueue(6);
 		assertEquals(2, temp.size());
@@ -43,7 +43,7 @@ public class LinkedQueueTest {
 	 */
 	@Test
 	public void testDequeue() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(2);
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(2);
 		assertThrows(NoSuchElementException.class, () -> temp.dequeue());
 		temp.enqueue(5);
 		temp.enqueue(6);
@@ -56,7 +56,7 @@ public class LinkedQueueTest {
 	 */
 	@Test
 	public void testIsEmpty() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(2);
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(2);
 		assertTrue(temp.isEmpty());
 		temp.enqueue(5);
 		assertFalse(temp.isEmpty());
@@ -67,7 +67,7 @@ public class LinkedQueueTest {
 	 */
 	@Test
 	public void testSize() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(2);
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(2);
 		assertEquals(0, temp.size());
 		temp.enqueue(5);
 		assertEquals(1, temp.size());
@@ -78,11 +78,41 @@ public class LinkedQueueTest {
 	 */
 	@Test
 	public void testSetCapacity() {
-		ArrayQueue<Object> temp = new ArrayQueue<Object>(5);
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(5);
 		assertThrows(IllegalArgumentException.class, () -> temp.setCapacity(-2));
 		temp.enqueue(5);
 		temp.enqueue(6);
 		temp.enqueue(7);
 		assertThrows(IllegalArgumentException.class, () -> temp.setCapacity(1));
+	}
+	/**
+	 * Tests the contains() method in LinkedQueue
+	 */
+	@Test
+	public void testContains() {
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(5);
+		temp.enqueue(6);
+		assertTrue(temp.contains(6));
+		assertFalse(temp.contains(5));
+	}
+	
+	/**
+	 * Tests the remove() method in LinkedQueue
+	 */
+	@Test
+	public void testRemove() {
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(5);
+		temp.enqueue(6);
+		assertEquals(6, temp.remove(0));
+	}
+	/**
+	 * Tests the get() method in LinkedQueue
+	 */
+	@Test
+	public void testGet() {
+		LinkedQueue<Object> temp = new LinkedQueue<Object>(5);
+		temp.enqueue(6);
+		assertEquals(6, temp.get(0));
+
 	}
 }

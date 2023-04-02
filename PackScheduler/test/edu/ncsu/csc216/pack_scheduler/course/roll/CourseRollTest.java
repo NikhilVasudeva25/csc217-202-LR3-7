@@ -114,10 +114,16 @@ class CourseRollTest {
     	roll.enroll(s1);
     	assertThrows(IllegalArgumentException.class, () -> roll.enroll(s1));
     }
-
+    /**
+     * Tests the constructor of CourseRoll
+     */
     @Test
     void constructorTest() {
     	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
         assertThrows(IllegalArgumentException.class, () -> new CourseRoll(c, 251));
+        assertThrows(IllegalArgumentException.class, () -> new CourseRoll(null, 251));
+
     }
+    
+   
 }

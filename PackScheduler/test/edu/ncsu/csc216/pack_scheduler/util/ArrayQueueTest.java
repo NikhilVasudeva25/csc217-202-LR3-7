@@ -74,7 +74,7 @@ public class ArrayQueueTest {
 
 	}
 	/**
-	 * Tests the setCapacity() method in ArrayQueue
+	 * Tests the setCapacity() method in ArrayQueue.
 	 */
 	@Test
 	public void testSetCapacity() {

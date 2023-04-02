@@ -26,7 +26,9 @@ public class ArrayQueue<E> implements Queue<E> {
 		setCapacity(capacity);
 	}
 	
-	
+	/**
+	 * Adds an element to the back of the queue.
+	 */
 	@Override
 	public void enqueue(E element) {
 		if(size() >= capacity) throw new IllegalArgumentException();

@@ -27,7 +27,7 @@ public class ArrayStack<E> implements Stack<E> {
 	}
 	
 	/**
-	 * Adds an element to the top of the stack
+	 * Adds an element to the top of the stack.
 	 * @param element The element being added to the top of the stack
 	 * @throws IllegalArgumentException if the size of the stack is greater than or equal to capacity
 	 */

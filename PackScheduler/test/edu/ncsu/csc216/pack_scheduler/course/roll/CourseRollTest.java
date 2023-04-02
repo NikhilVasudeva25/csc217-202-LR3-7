@@ -125,5 +125,12 @@ class CourseRollTest {
 
     }
     
+    @Test
+    void getNumberOnWaitlistTest() {
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+    	CourseRoll roll = new CourseRoll(c, 5);
+    	assertEquals(0, roll.getNumberOnWaitlist());
+    }
+    
    
 }

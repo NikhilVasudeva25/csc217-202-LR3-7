@@ -14,12 +14,6 @@ public class LinkedStack<E> implements Stack<E>{
 	private LinkedAbstractList<E> stack;
 	
 	private int capacity = 0;
-	
-	public LinkedStack(int capacity) {
-		this.capacity = capacity;
-		stack = new LinkedAbstractList<E>(capacity);
-		
-	}
 	/**
 	 * Adds an element to the top of the stack
 	 * @param element The element being added to the top of the stack

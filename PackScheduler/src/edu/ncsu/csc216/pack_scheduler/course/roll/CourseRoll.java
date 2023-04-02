@@ -1,7 +1,9 @@
 package edu.ncsu.csc216.pack_scheduler.course.roll;
 
+import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedAbstractList;
+import edu.ncsu.csc216.pack_scheduler.util.LinkedQueue;
 
 /**
  * This class is used for keeping track of and managing students in a course.
@@ -25,12 +27,19 @@ public class CourseRoll {
      * Maximum enrollment cap
      */
     public static final int MAX_ENROLLMENT = 250;
+    /**
+     * Waitlist for the course
+     */
+    public LinkedQueue<Student> waitlist;
 
     /**
      * Creates a course roll with the minimum enrollment cap
      * @param i The course enrollment cap
      */
-    public CourseRoll(int i) {
+    public CourseRoll(Course c, int i) {
+    	if(c == null) {
+    		throw new IllegalArgumentException("Invalid course.");
+    	}
         if (i < MIN_ENROLLMENT || i > MAX_ENROLLMENT)
             throw new IllegalArgumentException("Cannot create a course with roll greater than 250 or less than 10 students.");
         enrollmentCap = i;
@@ -41,7 +50,7 @@ public class CourseRoll {
      * Creates a course roll with the minimum enrollment cap
      */
     public CourseRoll() {
-        this(MIN_ENROLLMENT);
+        this(null, MIN_ENROLLMENT);
     }
 
     /**

@@ -100,6 +100,7 @@ public class CourseRoll {
     public void enroll(Student s) {
     	if(getOpenSeats() == 0) {
     		waitlist.enqueue(s);
+    		return;
     	}
         if (!canEnroll(s))
             throw new IllegalArgumentException("Student cannot enroll in course.");

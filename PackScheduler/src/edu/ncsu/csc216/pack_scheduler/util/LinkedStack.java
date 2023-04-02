@@ -19,6 +19,12 @@ public class LinkedStack<E> implements Stack<E>{
 	 * @param element The element being added to the top of the stack
 	 * @throws IllegalArgumentException if the size of the stack is greater than or equal to capacity
 	 */
+	
+	public LinkedStack(int capacity) {
+		this.capacity = capacity;
+		stack = new LinkedAbstractList<E>(capacity);
+
+	}
 	public void push(E element) {
 		if(size() >= capacity) {
 			throw new IllegalArgumentException();

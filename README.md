@@ -9,10 +9,10 @@ Lab 09
 
 - **Implement the new WaitList functionality in CourseRoll.** | **Owner:** mdwest3 **Due:** 4/2/2023, **Status:** Complete
 
-- **Update the new LinkedAbstractList method functionalities. ** | **Owner:** wyu4 **Due:** 4/2/2023, **Status:** Complete
+- **Update the new LinkedAbstractList method functionalities.** | **Owner:** wyu4 **Due:** 4/2/2023, **Status:** Complete
 
-- **Complete the RunTime efficiency google form. **| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** INCOMPLETE
+- **Complete the RunTime efficiency google form.**| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** INCOMPLETE
 
-- **Complete the Collaboration check in form. **| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** Complete
+- **Complete the Collaboration check in form.**| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** Complete
 
-- **Complete the ReadMe in GitHub. **| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** Complete
+- **Complete the ReadMe in GitHub.**| **Owner:** wyu4, nvasude4, mdwest3 **Due:** 4/2/2023, **Status:** Complete

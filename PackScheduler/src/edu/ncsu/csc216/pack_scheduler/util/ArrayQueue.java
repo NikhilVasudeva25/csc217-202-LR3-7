@@ -3,7 +3,7 @@
  */
 package edu.ncsu.csc216.pack_scheduler.util;
 
-import java.util.EmptyStackException;
+import java.util.NoSuchElementException;
 
 /**
  * This class creates a Queue of objects. It supports normal functionality, such as enqueue, dequeue, and size.
@@ -35,7 +35,7 @@ public class ArrayQueue<E> implements Queue<E> {
 
 	@Override
 	public E dequeue() {
-		if(queue.isEmpty()) throw new EmptyStackException();
+		if(queue.isEmpty()) throw new NoSuchElementException();
 		return queue.remove(0);
 	}
 

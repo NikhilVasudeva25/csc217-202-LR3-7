@@ -5,12 +5,13 @@ package edu.ncsu.csc216.pack_scheduler.util;
 
 import java.util.EmptyStackException;
 
+
 /**
  * This class is a custom built re-implementation of ArrayStack
  * @author Nikhil, Wesley, Matthew
- *
+ * @param <E> represents a type Generic ArrayStack
  */
-public class ArrayStack<E> implements Stack<E>{
+public class ArrayStack<E> implements Stack<E> {
 	/** The ArrayList representing a stack of type E */
 	private ArrayList<E> stack;
 	/** Represents the maximum capacity of elements for the stack */

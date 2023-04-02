@@ -1,5 +1,6 @@
 package edu.ncsu.csc216.pack_scheduler.course.roll;
 
+import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +35,8 @@ class CourseRollTest {
      */
     @Test
     void setEnrollmentCap() {
-        CourseRoll roll = new CourseRoll(15);
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+        CourseRoll roll = new CourseRoll(c, 15);
         assertThrows(IllegalArgumentException.class, () -> roll.setEnrollmentCap(9));
         assertThrows(IllegalArgumentException.class, () -> roll.setEnrollmentCap(251));
         assertDoesNotThrow(() -> roll.setEnrollmentCap(250));
@@ -56,7 +58,8 @@ class CourseRollTest {
      */
     @Test
     void getOpenSeats() {
-        CourseRoll roll = new CourseRoll();
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+        CourseRoll roll = new CourseRoll(c, 20);
         roll.setEnrollmentCap(250);
 
         Student[] students = createStudents(10);
@@ -73,7 +76,8 @@ class CourseRollTest {
      */
     @Test
     void drop() {
-        CourseRoll roll = new CourseRoll();
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+        CourseRoll roll = new CourseRoll(c, 10);
         roll.enroll(s1);
         assertThrows(IllegalArgumentException.class, () -> roll.drop(null));
         assertEquals(9, roll.getOpenSeats());
@@ -86,7 +90,8 @@ class CourseRollTest {
      */
     @Test
     void canEnroll() {
-        CourseRoll roll = new CourseRoll();
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+        CourseRoll roll = new CourseRoll(c, 10);
         assertTrue(roll.canEnroll(s1));
 
         Student[] students = createStudents(10);
@@ -104,13 +109,15 @@ class CourseRollTest {
      */
     @Test
     void enroll() {
-    	CourseRoll roll = new CourseRoll(10);
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+    	CourseRoll roll = new CourseRoll(c, 10);
     	roll.enroll(s1);
     	assertThrows(IllegalArgumentException.class, () -> roll.enroll(s1));
     }
 
     @Test
     void constructorTest() {
-        assertThrows(IllegalArgumentException.class, () -> new CourseRoll(251));
+    	Course c = new Course("CSC216", "Software Development Fundamentals", "001", 3, "sesmith5", 50, "MW", 1330, 1445);
+        assertThrows(IllegalArgumentException.class, () -> new CourseRoll(c, 251));
     }
 }

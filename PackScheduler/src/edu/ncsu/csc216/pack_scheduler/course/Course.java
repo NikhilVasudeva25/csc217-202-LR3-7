@@ -31,7 +31,7 @@ public class Course extends Activity implements Comparable<Course> {
 	/** Course's instructor */
 	private String instructorId;
 	/** Course's roll */
-	private CourseRoll roll = new CourseRoll();
+	private CourseRoll roll = new CourseRoll(this, 10);
 	/**
 	 * Constructs a course object with values for all fields.
 	 * @param name name of course

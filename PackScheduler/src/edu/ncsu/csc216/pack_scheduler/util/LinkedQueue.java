@@ -52,6 +52,37 @@ public class LinkedQueue<E> implements Queue<E> {
 		if(capacity < 0 || capacity < size()) throw new IllegalArgumentException();
 		this.capacity = capacity;
 	}
+	
+	/**
+	 * Checks to see if the queue contains a specific element at any index
+	 * @param element the element that may be in the queue
+	 * @return true or false depending on if the element is present or not
+	 */
+	public boolean contains(E element) {
+		for(int i = 0; i < queue.size(); i++) {
+			if(queue.get(i) == element) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	/**
+	 * Removes an element from somewhere other than the front of the queue
+	 * @param i the index of the removed element
+	 * @return the removed element
+	 */
+	public E remove(int i) {
+		return queue.remove(i);
+	}
+	/**
+	 * Returns the element in the queue at the specific index
+	 * @param i the index of the specific element
+	 * @return the element at i
+	 */
+	public E get(int i) {
+		return queue.get(i);
+	}
 
 
 }

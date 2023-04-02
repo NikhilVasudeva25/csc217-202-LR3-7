@@ -2,6 +2,7 @@ package edu.ncsu.csc216.pack_scheduler.course.roll;
 
 import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
+import edu.ncsu.csc216.pack_scheduler.util.ArrayQueue;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedAbstractList;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedQueue;
 
@@ -35,6 +36,7 @@ public class CourseRoll {
     /**
      * Creates a course roll with the minimum enrollment cap
      * @param i The course enrollment cap
+     * @param c The course that corresponds to the courseRoll
      */
     public CourseRoll(Course c, int i) {
     	if(c == null) {
@@ -44,6 +46,7 @@ public class CourseRoll {
             throw new IllegalArgumentException("Cannot create a course with roll greater than 250 or less than 10 students.");
         enrollmentCap = i;
         roll = new LinkedAbstractList<>(i);
+        waitlist = new LinkedQueue<Student>(10);
     }
 
     /**
@@ -95,6 +98,9 @@ public class CourseRoll {
      * the student is already in the course.
      */
     public void enroll(Student s) {
+    	if(getOpenSeats() == 0) {
+    		waitlist.enqueue(s);
+    	}
         if (!canEnroll(s))
             throw new IllegalArgumentException("Student cannot enroll in course.");
         roll.add(s);
@@ -109,11 +115,22 @@ public class CourseRoll {
         if (s == null)
             throw new IllegalArgumentException("Cannot remove a null student.");
         try{
-            for(int i = 0; i < roll.size(); i++)
-                if (roll.get(i) == s) {
-                    roll.remove(i);
-                    break;
-                }
+        	if(roll.contains(s)) {
+        		 for(int i = 0; i < roll.size(); i++)
+                     if (roll.get(i) == s) {
+                         roll.remove(i);
+                         if(!(waitlist.isEmpty())){
+                         	roll.add(waitlist.dequeue());
+                         }
+                         break;
+                     }
+        	}
+        	if(waitlist.contains(s)) {
+        		for(int i = 0; i < waitlist.size(); i++)
+                    if (waitlist.get(i) == s) {
+                        waitlist.remove(i);
+                    }
+        	}
         } catch (Exception e){
             throw new IllegalArgumentException(e.getMessage());
         }
@@ -125,14 +142,25 @@ public class CourseRoll {
      * @return if the student can be added to the course
      */
     public boolean canEnroll(Student s) {
-        if (getOpenSeats() == 0)
-            return false;
+    	if(getOpenSeats() == 0)
+    		return false;
         if (s == null)
             return false;
         for (Student student : roll)
             if (student == s) {
                 return false;
             }
+        if(waitlist.contains(s)) {
+        	return false;
+        }
         return true;
+    }
+    
+    /**
+     * returns the number of students currently on the waitlist
+     * @return the count of students on the waitlist
+     */
+    public int getNumberOnWaitlist() {
+    	return waitlist.size();
     }
 }

@@ -32,6 +32,8 @@ public class CourseRoll {
      * Waitlist for the course
      */
     public LinkedQueue<Student> waitlist;
+    
+    public Course course;
 
     /**
      * Creates a course roll with the minimum enrollment cap
@@ -47,6 +49,7 @@ public class CourseRoll {
         enrollmentCap = i;
         roll = new LinkedAbstractList<>(i);
         waitlist = new LinkedQueue<Student>(10);
+        course = c;
     }
 
     /**
@@ -121,7 +124,9 @@ public class CourseRoll {
                      if (roll.get(i) == s) {
                          roll.remove(i);
                          if(!(waitlist.isEmpty())){
-                         	roll.add(waitlist.dequeue());
+                        	Student student = waitlist.dequeue();
+                        	student.getSchedule().addCourseToSchedule(course);
+                         	roll.add(student);
                          }
                          break;
                      }

@@ -83,6 +83,15 @@ class CourseRollTest {
         assertEquals(9, roll.getOpenSeats());
         roll.drop(s1);
         assertEquals(10, roll.getOpenSeats());
+        Student[] students = createStudents(10);
+        for(Student s : students) {
+        	roll.enroll(s);
+        }
+        assertEquals(0, roll.getOpenSeats());
+        roll.enroll(s1);
+        assertEquals(1, roll.getNumberOnWaitlist());
+        roll.drop(s1);
+        assertEquals(0, roll.getNumberOnWaitlist());
     }
 
     /**

@@ -76,7 +76,7 @@ public class ArrayStackTest {
 		assertEquals(3, temp.size());
 	}
 	/**
-	 * Tests the setCapacity() method in ArrayStack
+	 * Tests the setCapacity() method in ArrayStack.
 	 */
 	@Test
 	public void testSetCapacity() {

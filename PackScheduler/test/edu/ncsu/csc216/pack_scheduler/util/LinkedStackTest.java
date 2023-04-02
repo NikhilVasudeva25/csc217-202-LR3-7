@@ -20,7 +20,7 @@ public class LinkedStackTest {
 	 */
 	@Test
 	public void testLinkedStack() {
-		ArrayStack<Object> temp = new ArrayStack<Object>(10);
+		LinkedStack<Object> temp = new LinkedStack<Object>(10);
 		assertEquals(0, temp.size());
 	}
 	
@@ -29,7 +29,7 @@ public class LinkedStackTest {
 	 */
 	@Test
 	public void testIsEmpty() {
-		ArrayStack<Object> temp = new ArrayStack<Object>(10);
+		LinkedStack<Object> temp = new LinkedStack<Object>(10);
 		assertTrue(temp.isEmpty());
 		temp.push(5);
 		temp.push(6);
@@ -41,11 +41,11 @@ public class LinkedStackTest {
 	 */
 	@Test
 	public void testPop() {
-		ArrayStack<Object> temp = new ArrayStack<Object>(10);
+		LinkedStack<Object> temp = new LinkedStack<Object>(10);
 		temp.push(5);
 		temp.push(6);
 		assertEquals(6, temp.pop());
-		ArrayStack<Object> temp2 = new ArrayStack<Object>(10);
+		LinkedStack<Object> temp2 = new LinkedStack<Object>(10);
 		assertThrows(EmptyStackException.class, () -> temp2.pop());
 	}
 	/**
@@ -53,7 +53,7 @@ public class LinkedStackTest {
 	 */
 	@Test
 	public void testPush() {
-		ArrayStack<Object> temp = new ArrayStack<Object>(2);
+		LinkedStack<Object> temp = new LinkedStack<Object>(2);
 		temp.push(5);
 		assertEquals(1, temp.size());
 		temp.push(6);
@@ -65,7 +65,7 @@ public class LinkedStackTest {
 	 */
 	@Test
 	public void testSize() {
-		ArrayStack<Object> temp = new ArrayStack<Object>(10);
+		LinkedStack<Object> temp = new LinkedStack<Object>(10);
 		temp.push(5);
 		temp.push(6);
 		assertEquals(2, temp.size());

@@ -158,7 +158,7 @@ public class CourseRoll {
                 return false;
             }
        
-        return waitlist.contains(s);
+        return !waitlist.contains(s);
     }
     
     /**

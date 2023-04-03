@@ -143,8 +143,8 @@ class CourseRollTest {
     		roll.enroll(s);
     	}
     	assertEquals(0, roll.getNumberOnWaitlist());
-    	Student s1 = new Student("firstName", "lastName", "id", "email@email.service", "hashPW");
-    	roll.enroll(s1);
+    	Student st = new Student("firstName", "lastName", "id", "email@email.service", "hashPW");
+    	roll.enroll(st);
     	assertEquals(1, roll.getNumberOnWaitlist());
     }
     

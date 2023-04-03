@@ -157,10 +157,8 @@ public class CourseRoll {
             if (student == s) {
                 return false;
             }
-        if(waitlist.contains(s)) {
-        	return false;
-        }
-        return true;
+       
+        return waitlist.contains(s);
     }
     
     /**

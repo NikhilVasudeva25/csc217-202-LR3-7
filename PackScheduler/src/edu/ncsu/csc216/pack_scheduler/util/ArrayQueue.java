@@ -43,8 +43,7 @@ public class ArrayQueue<E> implements Queue<E> {
 
 	@Override
 	public boolean isEmpty() {
-		if (size() == 0) return true;
-		return false;
+		return size() == 0;
 	}
 
 	@Override

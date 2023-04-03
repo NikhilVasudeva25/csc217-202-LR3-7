@@ -25,6 +25,7 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 	public LinkedAbstractList(int size) {
 		this.front = null;
 		this.size = 0;
+		this.back = null;
 
 		if(size < 0) {
 			throw new IllegalArgumentException("bad size");
@@ -38,6 +39,7 @@ public class LinkedAbstractList<E> extends AbstractList<E> {
 		if (loc >= size || loc < 0) {
 			throw new IndexOutOfBoundsException("Can not access an index outside of the list.");
 		}
+		if (loc == size - 1) return back.data;
 		ListNode current = this.front;
 		for (int i = 0; i < loc; i++) {
 			current = current.next;

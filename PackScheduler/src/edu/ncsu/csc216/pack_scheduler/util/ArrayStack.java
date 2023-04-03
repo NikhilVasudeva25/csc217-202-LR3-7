@@ -55,10 +55,8 @@ public class ArrayStack<E> implements Stack<E> {
 	 * @return boolean value that dictates whether the stack is empty or not
 	 */
 	public boolean isEmpty() {
-		if(stack.size() == 0) {
-			return true;
-		}
-		return false;
+		
+		return stack.size() == 0;
 	}
 	
 	/**

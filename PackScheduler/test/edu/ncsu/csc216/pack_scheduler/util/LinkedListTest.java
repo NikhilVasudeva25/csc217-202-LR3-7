@@ -8,7 +8,8 @@ class LinkedListTest {
 
 	@Test
 	void testSize() {
-		fail("Not yet implemented");
+		LinkedList<Object> temp = new LinkedList<Object>();
+		assertEquals(0, temp.size());
 	}
 
 	@Test

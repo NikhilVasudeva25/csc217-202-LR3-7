@@ -2,7 +2,6 @@ package edu.ncsu.csc216.pack_scheduler.course.roll;
 
 import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
-import edu.ncsu.csc216.pack_scheduler.util.ArrayQueue;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedAbstractList;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedQueue;
 
@@ -32,7 +31,9 @@ public class CourseRoll {
      * Waitlist for the course
      */
     public LinkedQueue<Student> waitlist;
-    
+    /**
+     * Represents a Course a student can take at a University
+     */
     public Course course;
 
     /**

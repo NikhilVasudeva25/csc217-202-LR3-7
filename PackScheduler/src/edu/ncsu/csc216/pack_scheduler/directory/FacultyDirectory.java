@@ -20,7 +20,7 @@ public class FacultyDirectory {
 		newFacultyDirectory();
 	}
 
-	private void newFacultyDirectory() {
+	public void newFacultyDirectory() {
 		facultyDirectory = new LinkedList<Faculty>();
 	}
 

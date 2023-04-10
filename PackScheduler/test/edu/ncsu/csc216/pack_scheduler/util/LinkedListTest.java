@@ -38,6 +38,13 @@ class LinkedListTest {
 		assertEquals("set", list.get(0));
 		assertEquals("Two", list.get(1));
 		assertEquals("Three", list.get(2));
+		LinkedList<String> list2 = new LinkedList<String>();
+		list2.add("one");
+		assertEquals("one", list2.remove(0));
+		list2.add("two");
+		list2.add("three");
+		assertEquals("two", list2.remove(0));
+
 
 	}
 	/**
@@ -61,10 +68,12 @@ class LinkedListTest {
 		ListIterator temp2 = temp1.listIterator(1);
 		temp.next();
 		assertEquals("hello", temp2.previous());
-		
-		
-		
-		
+		assertThrows(NullPointerException.class, () -> temp2.add(null));
+		temp2.add("xyza");
+		assertEquals(-1, temp2.nextIndex());
+		assertEquals(-2, temp2.previousIndex());
+		assertThrows(IllegalStateException.class, () -> temp2.remove());
+		assertThrows(IllegalStateException.class, () -> temp2.set("fire"));
 	}
 
 

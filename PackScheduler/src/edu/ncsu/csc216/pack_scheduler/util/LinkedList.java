@@ -16,12 +16,18 @@ import edu.ncsu.csc216.pack_scheduler.util.LinkedAbstractList.ListNode;
  */
 public class LinkedList<E> extends AbstractSequentialList<E>{
 	
+	/** The first linked node that will point to the rest. Can be null*/
 	private ListNode front;
 	
+	/** Allows for reverse iteration by keeping tarck of the last listNode*/
 	private ListNode back;
 	
+	/** Integer that keeps track of the size value of the list*/
 	private int size;
 	
+	/** Constructor for the linkedlist. Will set front and back to null. The linked nodes will point to each other,
+	 * and the size will be set to 0
+	 */
 	public LinkedList() {
 		
 		front = new ListNode(null);
@@ -56,10 +62,13 @@ public class LinkedList<E> extends AbstractSequentialList<E>{
 	
 	private class ListNode {
 		
+		/** Generic type that is stored as the data*/
 		private E data;
 		
+		/** Next listnode reference */
 		private ListNode next;
 		
+		/** Previous listnode reference which allows for reverse iteration/traversal*/
 		private ListNode prev;
 		
 		public ListNode(E data) {
@@ -73,16 +82,37 @@ public class LinkedList<E> extends AbstractSequentialList<E>{
 		}
 	}
 	
+	/**
+	 * Iterator class for the LinkedList. This class will allow an iterator to traverse the list and return
+	 * elements without the need to re-iterate through the list.
+	 * @author Wesley Yu, Matthew West, Nikhil Vasudeva
+	 *
+	 */
 	private class LinkedListIterator implements ListIterator<E>{
 		
+		/** 
+		 * ListNode that is before the current index of the list iterator.
+		 */
 		private ListNode previous;
 		
+		/**
+		 * ListNode that is after the current index of the list iterator.
+		 */
 		private ListNode next;
 		
+		/**
+		 * The number of the previous index of the list iterator.
+		 */
 		private int previousIndex;
 		
+		/**
+		 * The index of the next index of the list iterator.
+		 */
 		private int nextIndex;
 		
+		/**
+		 * The last retrieved list node.
+		 */
 		private ListNode lastRetrieved;
 		
 		public LinkedListIterator(int index) {

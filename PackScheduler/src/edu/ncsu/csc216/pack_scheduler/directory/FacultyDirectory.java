@@ -9,21 +9,36 @@ import java.util.Base64;
 import edu.ncsu.csc216.pack_scheduler.io.FacultyRecordIO;
 import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedList;
-
+/**
+ * This class represents a directory of Faculty members at a University
+ * @author nikhil, Wesley, Matthew
+ *
+ */
 public class FacultyDirectory {
-	
+	/**
+	 * LinkedList to remember each Faculty and its respective values
+	 */
 	private LinkedList<Faculty> facultyDirectory;
-	
+	/**
+	 * Represents FacultyDirectories Hash
+	 */
 	public static final String HASH_ALGORITHM = "SHA-256";
-	
+	/**
+	 * Constructs a FacultyDirectory object
+	 */
 	public FacultyDirectory() {
 		newFacultyDirectory();
 	}
-
+	/**
+	 * Method uses to construct FacultyDirectory in Constructor
+	 */
 	public void newFacultyDirectory() {
 		facultyDirectory = new LinkedList<Faculty>();
 	}
-
+	/**
+	 * Loads the Faculties from a text file into a well ordered format
+	 * @param fileName The name of the file being loaded
+	 */
 	public void loadFacultyFromFile(String fileName) {
 		try {
 			facultyDirectory = FacultyRecordIO.readFacultyRecords(fileName);
@@ -31,7 +46,17 @@ public class FacultyDirectory {
 			throw new IllegalArgumentException("Unable to read file " + fileName);
 		}
 	}
-	
+	/**
+	 * Adds a faculty to the FacultyDirectory list that is the directory of all the Faculty members
+	 * @param firstName The name of the Faculty being added
+	 * @param lastName The last name of the Faculty being added
+	 * @param id The unity id of the Faculty being added
+	 * @param email The email of the Faculty member being added
+	 * @param password The password of the Faculty member being added
+	 * @param repeatPassword The password of the Faculty member being added
+	 * @param maxCourses The maximum number of Courses that the Faculty member can have
+	 * @return Boolean vaue dictating whether the Facultyw was added to the directory or not
+	 */
 	public boolean addFaculty(String firstName, String lastName, String id, String email, String password, String repeatPassword, int maxCourses) {
 		String hashPW = "";
 		String repeatHashPW = "";
@@ -75,7 +100,11 @@ public class FacultyDirectory {
 		}
 		return facultyDirectory.add(faculty);
 	}
-	
+	/**
+	 * Removes a Faculty from the the directory
+	 * @param facultyId The id of the Faculty being removed
+	 * @return true or false value dictating whether they were removed or not
+	 */
 	public boolean removeFaculty(String facultyId) {
 		for (int i = 0; i < facultyDirectory.size(); i++) {
 			Faculty s = facultyDirectory.get(i);
@@ -86,7 +115,10 @@ public class FacultyDirectory {
 		}
 		return false;
 	}
-	
+	/**
+	 * Returns the Faculty directory List in a String array
+	 * @return String array showing Faculty directory
+	 */
 	public String[][] getFacultyDirectory() {
 		String [][] directory = new String[facultyDirectory.size()][3];
 		for (int i = 0; i < facultyDirectory.size(); i++) {
@@ -97,7 +129,10 @@ public class FacultyDirectory {
 		}
 		return directory;
 	}
-	
+	/**
+	 * Saves Faculty Directory to a text file
+	 * @param fileName The name of the file being saved
+	 */
 	public void saveFacultyDirectory(String fileName) {
 		try {
 			FacultyRecordIO.writeFacultyRecords(fileName, facultyDirectory);
@@ -105,7 +140,11 @@ public class FacultyDirectory {
 			throw new IllegalArgumentException("Unable to write file " + fileName);
 		}
 	}
-	
+	/**
+	 * Gets a Faculty member by the input of their unity id
+	 * @param id The id of the Faculty being returned
+	 * @return The Faculty member object that corresponds with the ID
+	 */
 	public Faculty getFacultyById(String id) {
 		if(id == null || id.isEmpty()) {
 			throw new IllegalArgumentException("Invalid student id.");

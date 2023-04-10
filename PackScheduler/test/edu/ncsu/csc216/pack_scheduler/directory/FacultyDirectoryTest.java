@@ -53,9 +53,7 @@ public class FacultyDirectoryTest {
 	 */
 	@Test
 	public void testAddFaculty() {
-		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
-		Faculty temp2 = new Faculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", 2);
-		Faculty temp3 = new Faculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", 2);
+		
 		FacultyDirectory fd = new FacultyDirectory();
 		assertThrows(IllegalArgumentException.class, () -> fd.addFaculty("Brad", "Odair", "bod4", "bod4@ncsu.edu", null, "bod123", 2));
 		assertThrows(IllegalArgumentException.class, () -> fd.addFaculty("Brad", "Odair", "bod4", "bod4@ncsu.edu", "bod123", null, 2));
@@ -76,7 +74,6 @@ public class FacultyDirectoryTest {
 	@Test
 	public void testGetFacultyById() {
 		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
-		Faculty temp2 = new Faculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", 2);
 		FacultyDirectory n = new FacultyDirectory();
 		n.addFaculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", "nv213", 2);
 		n.addFaculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", "sm123", 2);

@@ -9,8 +9,18 @@ import java.util.Scanner;
 
 import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 import edu.ncsu.csc216.pack_scheduler.util.LinkedList;
-
+/**
+ * This class is a Reader and Writer of Faculty Directory text files that consist of Faculties
+ * @author nikhil, Wesley, Matthew
+ *
+ */
 public class FacultyRecordIO {
+	/**
+	 * Reads Faculty Records from a text file 
+	 * @param fileName The name of the file being read
+	 * @return LinekdList of the Faculty Directory after being read
+	 * @throws FileNotFoundException if File cannot be read
+	 */
 	public static LinkedList<Faculty> readFacultyRecords(String fileName) throws FileNotFoundException {
 		
 		
@@ -36,7 +46,12 @@ public class FacultyRecordIO {
 		return list;
 		
 	}
-	
+	/**
+	 * Writes Faculty Records to a text file
+	 * @param fileName The name of the file being read
+	 * @param list The list of Faculty Records being written
+	 * @throws IOException if cannot write file
+	 */
 	public static void writeFacultyRecords(String fileName, LinkedList<Faculty> list) throws IOException {
 		try (PrintWriter out = new PrintWriter(new FileOutputStream(fileName))) {
 			for (int a = 0; a < list.size(); a++) out.println(list.get(a).toString());

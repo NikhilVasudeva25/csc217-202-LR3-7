@@ -8,6 +8,9 @@ class LinkedListTest {
 
 
 
+	/**
+	 * This tests the getting and the adding to a linked list. 
+	 */
 	@Test
 	void testLinkedList() {
 		LinkedList<String> list = new LinkedList<String>();
@@ -21,6 +24,17 @@ class LinkedListTest {
 		assertEquals("Two", list.get(1));
 		assertEquals("Three", list.get(2));
 		assertEquals("Four", list.get(3));
+		list.set(0, "set");
+		assertEquals(4, list.size());
+		assertEquals("set", list.get(0));
+		assertEquals("Two", list.get(1));
+		assertEquals("Three", list.get(2));
+		assertEquals("Four", list.get(3));
+		list.remove(3);
+		assertEquals(3, list.size());
+		assertEquals("set", list.get(0));
+		assertEquals("Two", list.get(1));
+		assertEquals("Three", list.get(2));
 
 	}
 

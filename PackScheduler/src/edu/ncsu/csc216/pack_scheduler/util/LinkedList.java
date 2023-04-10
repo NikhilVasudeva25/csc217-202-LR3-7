@@ -4,8 +4,6 @@
 package edu.ncsu.csc216.pack_scheduler.util;
 
 import java.util.AbstractSequentialList;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
@@ -65,11 +63,53 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 		}
 
 
+
 	@Override
-	public E remove(int index) {
-		// TODO Auto-generated method stub
-		return super.remove(index);
-	}
+	public E remove(int idx) {
+		if (idx < 0 || idx > size) throw new IndexOutOfBoundsException();
+
+		
+		ListNode iterator = front;
+		E rtn = null;
+		ListNode temp = null;
+		for (int a = 0; a < idx; a++) {
+			iterator = iterator.next;
+			}
+		rtn = iterator.data;
+		
+		if (size == 1) {
+			front = new ListNode(null);
+			back = new ListNode(null);
+			front.next = back;
+			back.prev = front;
+			size--;
+			return rtn;
+		}
+		
+		if (idx == size - 1) {
+			ListNode tempback = back.prev;
+			back.prev.next = null;
+			back = tempback;
+			size--;
+			return rtn;
+		}
+		
+		if (idx == 0) {
+			ListNode tempfront = front.next;
+			front.next.prev = null;
+			front = tempfront;
+			size--;
+			return rtn;
+		}
+		
+		
+		temp = iterator;
+		iterator.next.prev = iterator.prev;
+		iterator.prev.next = temp;
+		size--;
+		return rtn;
+		}
+
 
 
 

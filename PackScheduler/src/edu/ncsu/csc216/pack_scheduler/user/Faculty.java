@@ -17,7 +17,7 @@ public class Faculty extends User{
 	
 	public Faculty(String a, String b, String c, String d, String e, int f) {
 		super(a, b, c, d, e);
-		maxCourses = f;
+		setMaxCourses(f);
 	}
 	
 	public void setMaxCourses(int num) {

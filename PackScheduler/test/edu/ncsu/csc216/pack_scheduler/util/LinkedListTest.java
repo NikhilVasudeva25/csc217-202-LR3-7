@@ -6,25 +6,22 @@ import org.junit.jupiter.api.Test;
 
 class LinkedListTest {
 
-	@Test
-	void testSize() {
-		LinkedList<Object> temp = new LinkedList<Object>();
-		assertEquals(0, temp.size());
-	}
+
 
 	@Test
 	void testLinkedList() {
-		fail("Not yet implemented");
-	}
+		LinkedList<String> list = new LinkedList<String>();
+		assertEquals(0, list.size());
+		list.add("Two");
+		list.add("Four");
+		list.add(0, "One");
+		list.add(2, "Three");
+		assertEquals(4, list.size());
+		assertEquals("One", list.get(0));
+		assertEquals("Two", list.get(1));
+		assertEquals("Three", list.get(2));
+		assertEquals("Four", list.get(3));
 
-	@Test
-	void testAddAllCollectionOfQextendsE() {
-		fail("Not yet implemented");
-	}
-
-	@Test
-	void testListIteratorInt() {
-		fail("Not yet implemented");
 	}
 
 	@Test
@@ -32,39 +29,9 @@ class LinkedListTest {
 		fail("Not yet implemented");
 	}
 
-	@Test
-	void testGet() {
-		fail("Not yet implemented");
-	}
 
-	@Test
-	void testSet() {
-		fail("Not yet implemented");
-	}
 
-	@Test
-	void testAddIntE() {
-		fail("Not yet implemented");
-	}
 
-	@Test
-	void testRemoveInt() {
-		fail("Not yet implemented");
-	}
-
-	@Test
-	void testAddAllIntCollectionOfQextendsE() {
-		fail("Not yet implemented");
-	}
-
-	@Test
-	void testListIteratorInt1() {
-		fail("Not yet implemented");
-	}
-
-	@Test
-	void testAbstractSequentialList() {
-		fail("Not yet implemented");
-	}
+	
 
 }

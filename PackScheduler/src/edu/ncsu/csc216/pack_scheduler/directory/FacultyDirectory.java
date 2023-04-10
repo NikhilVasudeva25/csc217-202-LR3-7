@@ -95,10 +95,11 @@ public class FacultyDirectory {
 		for (int i = 0; i < facultyDirectory.size(); i++) {
 			Faculty s = facultyDirectory.get(i);
 			if (s.getId().equals(faculty.getId())) {
-				throw new IllegalArgumentException("Passwords do not match");
+				throw new IllegalArgumentException("Duplicate");
 			}
 		}
-		return facultyDirectory.add(faculty);
+		facultyDirectory.add(faculty);
+		return true;
 	}
 	/**
 	 * Removes a Faculty from the the directory

@@ -79,13 +79,17 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 	@Override
 	public void add(int idx, E e) {
 		if (idx < 0 || idx > size) throw new IndexOutOfBoundsException();
-		if(contains(e)) throw new IllegalArgumentException();
 		
 		ListNode previous = front;
 		for (int a = 0; a < idx - 1; a++) {
 			previous = previous.next;
 		}
 		if (idx == 0) {
+			if (front.data == null) { 
+				front.data = e;
+				size++;
+				return;
+			}
 			ListNode temp = front;
 			front = new ListNode(e, null, temp);
 			temp.prev = front;
@@ -94,6 +98,11 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 		}
 		
 		if (idx == size) {
+			if (back.data == null) { 
+				back.data = e;
+				size++;
+				return;
+			}
 			ListNode temp = back;
 			back = new ListNode(e, temp, null);
 			temp.next = back;

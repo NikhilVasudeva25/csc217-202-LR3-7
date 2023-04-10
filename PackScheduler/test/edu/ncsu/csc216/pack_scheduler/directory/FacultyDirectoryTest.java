@@ -42,7 +42,7 @@ public class FacultyDirectoryTest {
 		
 		//Test valid file
 		sd.loadFacultyFromFile(validTestFile);
-		assertEquals(0, sd.getFacultyDirectory().length);
+		assertEquals(8, sd.getFacultyDirectory().length);
 	
 		//Tests invalid file
 		 assertThrows(IllegalArgumentException.class, 
@@ -64,7 +64,7 @@ public class FacultyDirectoryTest {
 		assertEquals(2, fd.getFacultyDirectory().length);
 		String[][] s = fd.getFacultyDirectory();
 		assertEquals("Sam", s[0][0]);
-
+		assertEquals("Nikhil", s[1][0]);
 		
 		
 	}
@@ -75,12 +75,12 @@ public class FacultyDirectoryTest {
 	public void testGetFacultyById() {
 		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
 		FacultyDirectory n = new FacultyDirectory();
-		n.addFaculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", "nv213", 2);
+		n.addFaculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv213", "nv213", 2);
 		n.addFaculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", "sm123", 2);
 		assertThrows(IllegalArgumentException.class, () -> n.getFacultyById(null));
 		assertThrows(IllegalArgumentException.class, () -> n.getFacultyById(""));
 		assertNull(n.getFacultyById("st2ij3"));
-		assertEquals(temp, n.getFacultyById("nv123"));
+		assertEquals(temp, n.getFacultyById("nvasude4"));
 	}
 	/**
 	 * Tests the getFacultyDirectory() method in FacultyDirectory
@@ -90,7 +90,7 @@ public class FacultyDirectoryTest {
 		FacultyDirectory n = new FacultyDirectory();
 		n.addFaculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", "sm123", 2);
 		String[][] temp = n.getFacultyDirectory();
-		assertEquals(2, temp.length);
+		assertEquals(1, temp.length);
 		assertEquals("Sam", temp[0][0]);
 		assertEquals("Smith", temp[0][1]);
 		assertEquals("ssmith4", temp[0][2]);

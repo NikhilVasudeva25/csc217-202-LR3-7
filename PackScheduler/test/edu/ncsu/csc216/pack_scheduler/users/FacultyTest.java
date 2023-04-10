@@ -9,8 +9,10 @@ import org.junit.jupiter.api.Test;
 
 import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 
-/*
- * This class tests all the methods and constructors in the Faculty class
+/**
+ * This class tests all methods and constructors in Faculty
+ * @author Nikhil, Wesley, Matthew
+ *
  */
 public class FacultyTest {
 	/**
@@ -25,6 +27,7 @@ public class FacultyTest {
 	/**
 	 * Tests the SetMaxCourses() method in Faculty
 	 */
+	@Test
 	public void testSetMaxCourses() {
 		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
 		assertThrows(IllegalArgumentException.class, () -> temp.setMaxCourses(10));
@@ -35,6 +38,7 @@ public class FacultyTest {
 	/**
 	 * Tests the GetMaxCourses() method in Faculty
 	 */
+	@Test
 	public void testGetMaxCourses() {
 		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
 		assertEquals(2, temp.getMaxCourses());
@@ -42,18 +46,21 @@ public class FacultyTest {
 	/**
 	 * Tests the Equals() method in Faculty
 	 */
+	@Test
 	public void testEquals() {
 		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
 		Faculty temp2 = temp;
-		Faculty temp3 = new Faculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "ssm123", 2);
+		Faculty temp4 = null;
 		assertTrue(temp.equals(temp2));
-		assertFalse(temp.equals(temp3));
+		assertFalse(temp.equals(temp4));
 	}
 	/**
 	 * Tests the toString() method in Faculty
 	 */
+	@Test
 	public void testToString() {
-		
+		Faculty temp = new Faculty("Nikhil", "Vasudeva", "nvasude4", "nvasude4@ncsu.edu", "nv123", 2);
+		assertEquals("Nikhil,Vasudeva,nvasude4,nvasude4@ncsu.edu,nv123,2", temp.toString());
 	}
 	
 	

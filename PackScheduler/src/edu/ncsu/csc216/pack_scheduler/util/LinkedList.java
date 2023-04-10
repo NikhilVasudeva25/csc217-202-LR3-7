@@ -4,17 +4,16 @@
 package edu.ncsu.csc216.pack_scheduler.util;
 
 import java.util.AbstractSequentialList;
-import java.util.Collection;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-import edu.ncsu.csc216.pack_scheduler.util.LinkedAbstractList.ListNode;
 
 /**
+ * This class is a custom implementation of the java given class LinkedList
  * @author Matthew West
- *
+ * @param <E> represents the generic type that the LinkedList class uses
  */
-public class LinkedList<E> extends AbstractSequentialList<E>{
+public class LinkedList<E> extends AbstractSequentialList<E> {
 	
 	/** The first linked node that will point to the rest. Can be null*/
 	private ListNode front;
@@ -88,7 +87,7 @@ public class LinkedList<E> extends AbstractSequentialList<E>{
 	 * @author Wesley Yu, Matthew West, Nikhil Vasudeva
 	 *
 	 */
-	private class LinkedListIterator implements ListIterator<E>{
+	private class LinkedListIterator implements ListIterator<E> {
 		
 		/** 
 		 * ListNode that is before the current index of the list iterator.

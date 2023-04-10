@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * 
- * @author wesle
+ * @author Wesley, Nikhil, Matthew
  *
  */
 public class Faculty extends User{
@@ -21,7 +21,10 @@ public class Faculty extends User{
 	}
 	
 	public void setMaxCourses(int num) {
-		if (num <= MAX_COURSES && num >= MIN_COURSES) maxCourses = num;
+		if (num <= MAX_COURSES && num >= MIN_COURSES) {
+			throw new IllegalArgumentException("Invalid max courses");
+		}
+		maxCourses = num;
 	}
 	
 	public int getMaxCourses() {
@@ -44,9 +47,13 @@ public class Faculty extends User{
 		Faculty other = (Faculty) obj;
 		return maxCourses == other.maxCourses;
 	}
-	
+	/**
+	 * Forms a well written line of the value of the fields in the Faculty
+	 * @return 
+	 */
 	public String toString() {
-		return null;
+		return getFirstName() + "," + getLastName() + "," + getId() + "," + getEmail() + ","
+                + getPassword() + "," + getMaxCourses();
 	}
 	
 	

@@ -249,6 +249,10 @@ public class RegistrationManager {
 		}
 	}
 	
+	/**
+	 * Gets the faculty directory.
+	 * @return faculty directory held by the registration manager instance.
+	 */
 	public FacultyDirectory getFacultyDirectory() {
 		return facultyDirectory;
 	}

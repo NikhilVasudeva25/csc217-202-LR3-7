@@ -105,4 +105,16 @@ public class FacultyDirectory {
 			throw new IllegalArgumentException("Unable to write file " + fileName);
 		}
 	}
+	
+	public Faculty getFacultyById(String id) {
+		if(id == null || id.isEmpty()) {
+			throw new IllegalArgumentException("Invalid student id.");
+		}
+		for(int i = 0; i < facultyDirectory.size(); i++) {
+			if(facultyDirectory.get(i).getId().equals(id)) {
+				return facultyDirectory.get(i);
+			}
+		}
+		return null;
+	}
 }

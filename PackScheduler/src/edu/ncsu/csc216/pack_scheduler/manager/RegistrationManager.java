@@ -11,7 +11,9 @@ import java.util.Properties;
 import edu.ncsu.csc216.pack_scheduler.catalog.CourseCatalog;
 import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.course.roll.CourseRoll;
+import edu.ncsu.csc216.pack_scheduler.directory.FacultyDirectory;
 import edu.ncsu.csc216.pack_scheduler.directory.StudentDirectory;
+import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
 import edu.ncsu.csc216.pack_scheduler.user.User;
 import edu.ncsu.csc216.pack_scheduler.user.schedule.Schedule;
@@ -22,6 +24,8 @@ import edu.ncsu.csc216.pack_scheduler.user.schedule.Schedule;
  *
  */
 public class RegistrationManager {
+	/** Faculty Directory managed by this instance of the registration manager*/
+	private FacultyDirectory facultyDirectory;
 	/** The singleton instance of registration */
 	private static RegistrationManager instance;
 	/** courseCatalog: A catalog of courses being managed */
@@ -41,8 +45,9 @@ public class RegistrationManager {
 	 */
 	private RegistrationManager() {
 		createRegistrar();
-		this.courseCatalog = new CourseCatalog();
-		this.studentDirectory = new StudentDirectory();
+		courseCatalog = new CourseCatalog();
+		studentDirectory = new StudentDirectory();
+		facultyDirectory = new FacultyDirectory();
 	}
 	/**
 	 * Creates a registrar user to link with this manager.
@@ -123,7 +128,12 @@ public class RegistrationManager {
 
 		Student s = studentDirectory.getStudentById(id);
 		if(s == null) {
-			throw new IllegalArgumentException("User doesn't exist.");
+			Faculty f = facultyDirectory.getFacultyById(id);
+			if (f == null) throw new IllegalArgumentException("User doesn't exist.");
+			if (f.getPassword().equals(localHashPW)) {
+				currentUser = f;
+				return true;
+			}
 		}
 
 		if (s.getPassword().equals(localHashPW)) {
@@ -237,6 +247,10 @@ public class RegistrationManager {
 		public Registrar(String firstName, String lastName, String id, String email, String hashPW) {
 			super(firstName, lastName, id, email, hashPW);
 		}
+	}
+	
+	public FacultyDirectory getFacultyDirectory() {
+		return facultyDirectory;
 	}
 	
 }

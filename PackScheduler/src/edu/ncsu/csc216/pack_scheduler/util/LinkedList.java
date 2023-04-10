@@ -4,6 +4,8 @@
 package edu.ncsu.csc216.pack_scheduler.util;
 
 import java.util.AbstractSequentialList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
@@ -39,6 +41,7 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 		
 		size = 0;
 	}
+
 	
 
 	@Override
@@ -47,15 +50,64 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 	}
 
 	@Override
+	public E set(int idx, E e) {
+		if (idx < 0 || idx > size) throw new IndexOutOfBoundsException();
+		if(contains(e)) throw new IllegalArgumentException();
+		
+		ListNode iterator = front;
+		E rtn = null;
+		for (int a = 0; a < idx; a++) {
+			iterator = iterator.next;
+			}
+		rtn = iterator.data;
+		iterator.data = e;
+		return rtn;
+		}
+
+
+	@Override
+	public E remove(int index) {
+		// TODO Auto-generated method stub
+		return super.remove(index);
+	}
+
+
+
+
+
+
+	@Override
 	public void add(int idx, E e) {
-		if(contains(e)) {
-			throw new IllegalArgumentException();
+		if (idx < 0 || idx > size) throw new IndexOutOfBoundsException();
+		if(contains(e)) throw new IllegalArgumentException();
+		
+		ListNode previous = front;
+		for (int a = 0; a < idx - 1; a++) {
+			previous = previous.next;
+		}
+		if (idx == 0) {
+			ListNode temp = front;
+			front = new ListNode(e, null, temp);
+			temp.prev = front;
+			size++; 
+			return;
 		}
 		
+		if (idx == size) {
+			ListNode temp = back;
+			back = new ListNode(e, temp, null);
+			temp.next = back;
+			size++;
+			return;
+		}
+		ListNode temp = previous.next;
+		previous.next = new ListNode(e, previous.prev, previous.next);
+		temp.prev = previous.next;
+		size++;
 	}
 
 	@Override
-	public ListIterator<E> listIterator(int index) {
+	public LinkedListIterator listIterator(int index) {
 		return new LinkedListIterator(index);
 	}
 	
@@ -71,13 +123,13 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 		private ListNode prev;
 		
 		public ListNode(E data) {
-			this.data = data;
-			this.next = null;
-			this.prev = null;
+		this(data, null, null);
 		}
 		
 		public ListNode(E data, ListNode prev, ListNode next) {
-			
+			this.data = data;
+			this.prev = prev;
+			this.next = next;
 		}
 	}
 	
@@ -115,7 +167,7 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 		private ListNode lastRetrieved;
 		
 		public LinkedListIterator(int index) {
-			if(index >= size) {
+			if(index >= size && size != 0) {
 				throw new IndexOutOfBoundsException();
 			}
 			ListNode current = front;
@@ -179,14 +231,25 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 
 		@Override
 		public void remove() {
-			// TODO Auto-generated method stub
-			
+			if (lastRetrieved == null) throw new IllegalStateException();
+			ListNode behind = lastRetrieved.prev;
+			try {
+			lastRetrieved.prev.next = lastRetrieved.next;
+			} catch (Exception e) {
+				System.out.println("base case");
+			}
+			try {
+				lastRetrieved.next.prev = behind;
+				} catch (Exception e) {
+					System.out.println("base case");
+				}
+			size--;
 		}
 
 		@Override
 		public void set(E e) {
-			// TODO Auto-generated method stub
-			
+			if (lastRetrieved == null) throw new IllegalStateException();
+			lastRetrieved.data = e;
 		}
 
 		@Override
@@ -195,8 +258,12 @@ public class LinkedList<E> extends AbstractSequentialList<E> {
 				throw new NullPointerException();
 			}
 			ListNode temp = new ListNode(e, previous, next);
+			try {
 			temp.prev.next = temp;
 			temp.next.prev = temp;
+			} catch (Exception e1) {
+				System.out.println("base cacse");
+			}
 			lastRetrieved = null;
 			next = temp;
 			size++;

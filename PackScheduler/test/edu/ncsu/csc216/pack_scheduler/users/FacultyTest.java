@@ -16,7 +16,7 @@ import edu.ncsu.csc216.pack_scheduler.user.Faculty;
  */
 public class FacultyTest {
 	/**
-	 * Tests the Faculty constructor
+	 * Tests the Faculty constructor.
 	 */
 	@Test
 	public void testFaculty() {

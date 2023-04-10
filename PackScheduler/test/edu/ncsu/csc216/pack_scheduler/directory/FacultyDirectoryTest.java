@@ -107,7 +107,7 @@ public class FacultyDirectoryTest {
 		sd.addFaculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", "sm123", 2);
 		assertEquals(1, sd.getFacultyDirectory().length);
 		sd.saveFacultyDirectory("test-files/actual_faculty_records.txt");
-		checkFiles("test-files/expected_faculty_records.txt", "test-files/actual_student_records.txt");
+		checkFiles("test-files/expected_faculty_records.txt", "test-files/actual_faculty_records.txt");
 	}
 	
 	

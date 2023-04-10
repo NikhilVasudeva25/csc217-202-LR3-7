@@ -136,11 +136,14 @@ public class RegistrationManager {
 			}
 		}
 
-		if (s.getPassword().equals(localHashPW)) {
-			currentUser = s;
-			return true;
+		try {
+			if (s.getPassword().equals(localHashPW)) {
+				currentUser = s;
+				return true;
+			}
+		} catch (NullPointerException e) {
+			return false;
 		}
-
 		return false;
 	}
 	/**

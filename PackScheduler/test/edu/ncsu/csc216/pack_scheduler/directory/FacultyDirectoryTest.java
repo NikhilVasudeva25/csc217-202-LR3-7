@@ -99,6 +99,7 @@ public class FacultyDirectoryTest {
 	/**
 	 * Tests SaveFacultyDirectory() method in FacultyDirectory
 	 */
+	@Test
 	public void testSaveFacultyDirectory() {
 		FacultyDirectory sd = new FacultyDirectory();
 		

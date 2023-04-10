@@ -41,7 +41,7 @@ class LinkedListTest {
 
 	}
 	/**
-	 * Tests the method in LinkedListIterator
+	 * Tests the method in LinkedListIterator.
 	 */
 	@Test
 	void testIterator() {

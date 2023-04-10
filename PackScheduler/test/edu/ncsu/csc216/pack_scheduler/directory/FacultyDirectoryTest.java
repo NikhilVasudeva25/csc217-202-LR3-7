@@ -17,7 +17,7 @@ import org.junit.Test;
 import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 
 /**
- * This class tests the methods and constructors in FacultyDirectory
+ * This class tests the methods and constructors in FacultyDirectory.
  * @author nikhil
  *
  */

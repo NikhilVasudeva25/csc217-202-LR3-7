@@ -99,12 +99,15 @@ public class LinkedListRecursive<E> {
 		if(idx == 0) {
 			E rtn = front.data;
 			front = front.next;
+			size--;
 			return rtn;
 		}
 		ListNode backup = front;
 		E rtn = removeP(idx);
 		this.front = backup;
+		size--;
 		return rtn;
+		
 	}
 	
 	private E removeP(int idx) {
@@ -179,12 +182,14 @@ public class LinkedListRecursive<E> {
 	}
 	
 	private boolean containsP(E stuff) {
-		if(front.data == null) {
-			return false;
-		}
 		if(stuff.equals(front.data)) {
 			return true;
 		}
+		if(front.next == null) {
+			return false;
+		}
+		
+		front = front.next;
 		return containsP(stuff);
 	}
 	

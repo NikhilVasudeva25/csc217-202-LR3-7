@@ -6,9 +6,15 @@ public class LinkedListRecursive<E> {
 	
 	private ListNode front;
 	
-	public boolean isEmpty() {
-		return false;
+	public LinkedListRecursive() {
+		this.front = null;
+		this.size = 0;
 	}
+	
+	public boolean isEmpty() {
+		return (size == 0);
+	}
+	
 	
 	public void add(int idx, E stuff) {
 		
@@ -31,7 +37,20 @@ public class LinkedListRecursive<E> {
 	}
 	
 	public boolean contains(E stuff) {
-		return false;
+		if(size == 0) {
+			return false;
+		}
+		return containsP(stuff, front);
+	}
+	
+	private boolean containsP(E stuff, ListNode node) {
+		if(node.data == null) {
+			return false;
+		}
+		if(stuff.equals(node.data)) {
+			return true;
+		}
+		return containsP(stuff, node.next);
 	}
 	
 	public int size() {
@@ -42,34 +61,16 @@ public class LinkedListRecursive<E> {
 		
 		public E data;
 		
-		public E next;
+		public ListNode next;
 		
-		public void add(int idx, E stuff) {
-			
-		}
-		
-		public E get(int idx) {
-			return null;
-		}
-		
-		public E remove(int idx) {
-			return null;
-		}
-		
-		public E remove(E stuff) {
-			return null;
-		}
-		
-		public E set(int idx, E stuff) {
-			return null;
-		}
-		
-		public boolean contains(E stuff) {
-			return false;
+		public ListNode(E stuff) {
+			this.data = stuff;
+			this.next = null;
 		}
 		
 		public ListNode(E stuff, ListNode next) {
-			
+			this.data = stuff;
+			this.next = next;
 		}
 		
 	}

@@ -26,7 +26,7 @@ public class FacultySchedule {
 	
 	/**
 	 * Adds a course to the schedule.
-	 * @param course Course to add to schedule
+	 * @param course Course to add to the schedule
 	 * @return true if added
 	 */
 	public boolean addCourseToSchedule(Course course) {

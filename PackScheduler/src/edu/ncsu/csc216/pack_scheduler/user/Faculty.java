@@ -2,6 +2,8 @@ package edu.ncsu.csc216.pack_scheduler.user;
 
 import java.util.Objects;
 
+import edu.ncsu.csc216.pack_scheduler.user.schedule.FacultySchedule;
+
 /**
  * This class represents a Faculty member at a College University. It is a very identical to the Student class
  * @author Wesley, Nikhil, Matthew
@@ -21,6 +23,12 @@ public class Faculty extends User {
 	 */
 	public static final int MAX_COURSES = 3;
 	/**
+	 * Contains the schedule of the faculty member.
+	 */
+	public FacultySchedule schedule;
+	
+	
+	/**
 	 * Constructs a Faculty Object
 	 * @param a The first name of the Faculty member
 	 * @param b The last name of the Faculty member
@@ -29,8 +37,10 @@ public class Faculty extends User {
 	 * @param e The password of the Faculty member
 	 * @param f The maximum number of Courses that a Faculty has
 	 */
-	public Faculty(String a, String b, String c, String d, String e, int f) {
-		super(a, b, c, d, e);
+	public Faculty(String a, String b, String id, String d, String e, int f) {
+		
+		super(a, b, id, d, e);
+		schedule = new FacultySchedule(id);
 		setMaxCourses(f);
 	}
 	/**
@@ -80,6 +90,18 @@ public class Faculty extends User {
 	public String toString() {
 		return getFirstName() + "," + getLastName() + "," + getId() + "," + getEmail() + ","
                 + getPassword() + "," + getMaxCourses();
+	}
+	
+	/**
+	 * Getter method for the FacultySchedule stored in the faculty object
+	 * @return The facutly Schedule.
+	 */
+	public FacultySchedule getSchedule() {
+		return schedule;
+	}
+	
+	public boolean isOverloaded() {
+		return schedule.getNumScheduledCourses() > maxCourses;
 	}
 	
 	

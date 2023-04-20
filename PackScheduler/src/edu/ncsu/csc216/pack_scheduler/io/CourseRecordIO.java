@@ -7,6 +7,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import edu.ncsu.csc216.pack_scheduler.course.Course;
+import edu.ncsu.csc216.pack_scheduler.directory.FacultyDirectory;
 import edu.ncsu.csc217.collections.list.SortedList;
 
 /**
@@ -81,20 +82,28 @@ public class CourseRecordIO {
 		int endTime;
 		
 		try {
+			FacultyDirectory f = new FacultyDirectory();
+			
 			name = lineReader.next();
 			title = lineReader.next();
 			section = lineReader.next();
 			credits = lineReader.nextInt();
 			instructorId = lineReader.next();
+		
 			enrollmentCap = lineReader.nextInt();
 			meetingDays = lineReader.next();
 			if ("A".equals(meetingDays)) {
 				if (lineReader.hasNext()) {
 					lineReader.close();
 					throw new IllegalArgumentException("Invalid input.");
+				} else if (f.getFacultyById(instructorId) != null) {
+					Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+					f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
+					lineReader.close();
+					return c;
 				} else {
 					lineReader.close();
-					return new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+					return new Course(name, title, section, credits, null, enrollmentCap, meetingDays);
 				}
 			}
 			startTime = lineReader.nextInt();
@@ -104,8 +113,13 @@ public class CourseRecordIO {
 				throw new IllegalArgumentException("Invalid input.");
 			}
 			lineReader.close();
-			return new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays, startTime, endTime);
-			
+			if (f.getFacultyById(instructorId) != null) {
+				Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+				f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
+				return c;
+			} else {
+				return new Course(name, title, section, credits, null, enrollmentCap, meetingDays);
+			}
 			
 		} catch (Exception e) {
 			lineReader.close();

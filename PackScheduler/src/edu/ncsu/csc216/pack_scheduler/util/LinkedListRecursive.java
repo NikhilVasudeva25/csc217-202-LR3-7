@@ -198,34 +198,32 @@ public class LinkedListRecursive<E> {
 	 * @throws IllegalArgumentException if the element is not even in the list
 	 * @throws IllegalArgumentException if the list is empty.
 	 */
-	public E remove(E stuff) {
+	public boolean remove(E stuff) {
 		if(stuff == null) {
 			throw new NullPointerException("Element cannot be null.");
 		}
 		if(!contains(stuff)) {
-			throw new IllegalArgumentException("Element is not in list.");
+			return false;
 		}
 		if(size == 0) {
 			throw new IllegalArgumentException("cannot remove from an empty list.");
 		}
 		if(front.data.equals(stuff)) {
-			E rtn = front.data;
 			front = front.next;
 			size--;
-			return rtn;
+			return true;
 		}
 		ListNode backup = front;
-		E rtn = removeP(stuff);
+		
 		this.front = backup;
-		return rtn;
+		return removeP(stuff);
 	}
 	
-	private E removeP(E stuff) {
+	private boolean removeP(E stuff) {
 		if(front.data.equals(stuff)) {
-			E rtn = front.data;
 			front = front.next;
 			size--;
-			return rtn;
+			return true;
 		}
 		front = front.next;
 		return removeP(stuff);

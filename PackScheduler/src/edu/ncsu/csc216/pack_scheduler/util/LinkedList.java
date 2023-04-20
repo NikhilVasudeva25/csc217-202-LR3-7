@@ -7,10 +7,7 @@ import java.util.AbstractSequentialList;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-<<<<<<< HEAD
-=======
 
->>>>>>> branch 'main' of https://github.ncsu.edu/engr-csc216-spring2023/csc217-202-LR3-7.git
 /**
  * This class is a custom implementation of the java given class LinkedList
  * @author Matthew West

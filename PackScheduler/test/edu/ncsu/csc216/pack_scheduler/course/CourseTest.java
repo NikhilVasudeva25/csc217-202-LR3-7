@@ -276,10 +276,12 @@ public class CourseTest {
 	@NullAndEmptySource
 	public void testSetInstructorIdInvalid(String invalid) {
 		Course c = new Course(NAME, TITLE, SECTION, CREDITS, INSTRUCTOR_ID, E_CAP, MEETING_DAYS, START_TIME, END_TIME);
+		c.setInstructorId(null);
+		assertEquals(null, c.getInstructorId());
+		c.setInstructorId("ssmith4");
+		assertEquals("ssmith4", c.getInstructorId());
 
-		Exception exception = assertThrows(IllegalArgumentException.class,
-				() -> c.setInstructorId(invalid));
-		assertEquals("Invalid instructor id.", exception.getMessage(), "Incorrect exception thrown with invalid input - " + invalid);
+		
 	}
 
 

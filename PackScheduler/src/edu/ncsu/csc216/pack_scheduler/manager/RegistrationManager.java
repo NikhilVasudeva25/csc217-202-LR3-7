@@ -233,6 +233,38 @@ public class RegistrationManager {
 	        //do nothing 
 	    }
 	}
+	
+	/**
+	 * Adds the course to the faculty's schedule if the current user is registrar
+	 * @param c course to be added
+	 * @param f faculty that the course will be given to
+	 */
+	public void addFacultyToCourse(Course c, Faculty f) {
+		if(currentUser != null && currentUser.equals(registrar)) {
+			f.getSchedule().addCourseToSchedule(c);
+		}
+	}
+	
+	/**
+	 * Removes the given course from the faculty's schedule
+	 * @param c course to be removed
+	 * @param f faculty to have their course removed
+	 */
+	public void removeFacultyFromCourse(Course c, Faculty f) {
+		if(currentUser != null && currentUser.equals(registrar)) {
+			f.getSchedule().removeCourseFromSchedule(c);
+		}
+	}
+	
+	/**
+	 * Resets the schedule of the given faculty member
+	 * @param f the faculty member whos schedule will be reset
+	 */
+	public void resetFacultySchedule(Faculty f) {
+		if(currentUser != null && currentUser.equals(registrar)) {
+			f.getSchedule().resetSchedule();
+		}
+	}
 	/**
 	 * Class for the Registrar user, to be used in conjunction with the RegistrationManager class.
 	 * @author coworker

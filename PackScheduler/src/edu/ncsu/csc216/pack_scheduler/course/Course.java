@@ -157,14 +157,11 @@ public class Course extends Activity implements Comparable<Course> {
 	}
 
 	/**
-	 * Sets course instructor id. Instructor id cannot be set to null or an empty string or an exception is thrown.
+	 * Sets course instructor id.
 	 * @param instructorId the instructorId to set
-	 * @throws IllegalArgumentException thrown if instructorId is null or empty
 	 */
 	public void setInstructorId(String instructorId) {
-		if (instructorId == null || "".equals(instructorId)) {
-			throw new IllegalArgumentException("Invalid instructor id.");
-		}
+
 		this.instructorId = instructorId;
 	}
 	

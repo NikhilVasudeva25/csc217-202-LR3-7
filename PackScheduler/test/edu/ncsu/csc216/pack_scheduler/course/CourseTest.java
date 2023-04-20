@@ -270,7 +270,7 @@ public class CourseTest {
 	
 	/**
 	 * Tests setInstructorId with invalid input.
-	 * @param invalid invalid input for the test
+	 * @param invalid invalid input for the test.
 	 */
 	@ParameterizedTest
 	@NullAndEmptySource

@@ -239,10 +239,12 @@ public class RegistrationManager {
 	 * @param c course to be added
 	 * @param f faculty that the course will be given to
 	 */
-	public void addFacultyToCourse(Course c, Faculty f) {
+	public boolean addFacultyToCourse(Course c, Faculty f) {
 		if(currentUser != null && currentUser.equals(registrar)) {
 			f.getSchedule().addCourseToSchedule(c);
+			return true;
 		}
+		return false;
 	}
 	
 	/**
@@ -250,10 +252,12 @@ public class RegistrationManager {
 	 * @param c course to be removed
 	 * @param f faculty to have their course removed
 	 */
-	public void removeFacultyFromCourse(Course c, Faculty f) {
+	public boolean removeFacultyFromCourse(Course c, Faculty f) {
 		if(currentUser != null && currentUser.equals(registrar)) {
 			f.getSchedule().removeCourseFromSchedule(c);
+			return true;
 		}
+		return false;
 	}
 	
 	/**

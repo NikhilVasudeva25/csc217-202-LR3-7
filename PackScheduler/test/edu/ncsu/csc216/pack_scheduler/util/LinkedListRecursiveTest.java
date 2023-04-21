@@ -27,7 +27,7 @@ public class LinkedListRecursiveTest {
 	@Test
 	public void testAdd() {
 		LinkedListRecursive<Object> temp = new LinkedListRecursive<Object>(); 
-		temp.add(0, "hello");
+		temp.add("hello");
 		assertEquals(1, temp.size());
 	}
 	/**

@@ -43,7 +43,7 @@ public class LinkedListRecursive<E> {
 		if(contains(stuff)) throw new IllegalArgumentException("Element already exists.");
 		
 		if(size == 0) {
-			this.front = new ListNode(stuff, null);
+			this.front = new ListNode(stuff);
 			size++;
 			return true;
 		}

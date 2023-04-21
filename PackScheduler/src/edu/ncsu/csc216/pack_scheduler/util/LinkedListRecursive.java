@@ -26,7 +26,7 @@ public class LinkedListRecursive<E> {
 	 * @return true if size = 0
 	 */
 	public boolean isEmpty() {
-		return size == 0;
+		return (size == 0);
 	}
 	
 	
@@ -66,6 +66,7 @@ public class LinkedListRecursive<E> {
 			size++;
 			return true;
 		}
+		front = front.next;
 		return addP(stuff);
 	}
 	
@@ -183,9 +184,10 @@ public class LinkedListRecursive<E> {
 	private E removeP(int idx) {
 		if(idx == 1) {
 			E rtn = front.data;
-			front = front.next;
+			front.next = front.next.next;
 			return rtn;
 		}
+		front = front.next;
 		return removeP(idx - 1);
 	}
 	
@@ -214,14 +216,15 @@ public class LinkedListRecursive<E> {
 			return true;
 		}
 		ListNode backup = front;
-		
+		boolean rtn = removeP(stuff);
 		this.front = backup;
-		return removeP(stuff);
+		return rtn;
 	}
 	
 	private boolean removeP(E stuff) {
-		if(front.data.equals(stuff)) {
-			front = front.next;
+		if (front.next == null) return false;
+		if(front.next.data.equals(stuff)) {
+			front.next = front.next.next;
 			size--;
 			return true;
 		}

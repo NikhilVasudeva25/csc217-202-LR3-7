@@ -80,11 +80,5 @@ public class LinkedListRecursiveTest {
 		temp.add(0, "hello");
 		assertEquals(1, temp.size());
 	}
-	/**
-	 * Tests the methods and constructors in ListNode
-	 */
-	@Test
-	public void test() {
-		//ListNode Tests
-	}
+	
 }

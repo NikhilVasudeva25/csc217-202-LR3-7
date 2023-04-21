@@ -86,7 +86,8 @@ public class RegistrationManager {
 	 * @return a RegistrationManager object representing the instance of regristrationmanager.
 	 */
 	public static RegistrationManager getInstance() {
-		  if (instance == null) instance = new RegistrationManager();
+		  if (instance == null) 
+			  instance = new RegistrationManager();
 		return instance;
 	}
 	/**
@@ -112,7 +113,8 @@ public class RegistrationManager {
 	 */
 	public boolean login(String id, String password) {
 		String localHashPW = hashPW(password);
-		if(currentUser != registrar && currentUser != null) return false;
+		if(currentUser != registrar && currentUser != null) 
+			return false;
 		
 
 		if (registrar.getId().equals(id)) {
@@ -126,7 +128,8 @@ public class RegistrationManager {
 		Student s = studentDirectory.getStudentById(id);
 		if(s == null) {
 			Faculty f = facultyDirectory.getFacultyById(id);
-			if (f == null) throw new IllegalArgumentException("User doesn't exist.");
+			if (f == null) 
+				throw new IllegalArgumentException("User doesn't exist.");
 			if (f.getPassword().equals(localHashPW)) {
 				currentUser = f;
 				return true;
@@ -171,7 +174,8 @@ public class RegistrationManager {
 	 * @return true if enrolled
 	 */
 	public boolean enrollStudentInCourse(Course c) {
-	    if (!(currentUser instanceof Student)) throw new IllegalArgumentException("Illegal Action");
+	    if (!(currentUser instanceof Student)) 
+	    	throw new IllegalArgumentException("Illegal Action");
 	    
 	    try {
 	        Student s = (Student)currentUser;
@@ -196,7 +200,8 @@ public class RegistrationManager {
 	 * @return true if dropped
 	 */
 	public boolean dropStudentFromCourse(Course c) {
-	    if (!(currentUser instanceof Student)) throw new IllegalArgumentException("Illegal Action");
+	    if (!(currentUser instanceof Student)) 
+	    	throw new IllegalArgumentException("Illegal Action");
 	    
 	    try {
 	        Student s = (Student)currentUser;
@@ -212,7 +217,8 @@ public class RegistrationManager {
 	 * from every course and then resetting the schedule.
 	 */
 	public void resetSchedule() {
-	    if (!(currentUser instanceof Student)) throw new IllegalArgumentException("Illegal Action");
+	    if (!(currentUser instanceof Student)) 
+	    	throw new IllegalArgumentException("Illegal Action");
 	    
 	    try {
 	        Student s = (Student)currentUser;
@@ -235,7 +241,8 @@ public class RegistrationManager {
 	 * @return boolean value saying if course was added or not
 	 */
 	public boolean addFacultyToCourse(Course c, Faculty f) {
-		if(currentUser != null && currentUser.equals(registrar)) return f.getSchedule().addCourseToSchedule(c);
+		if(currentUser != null && currentUser.equals(registrar)) 
+			return f.getSchedule().addCourseToSchedule(c);
 		return false;
 	}
 	
@@ -246,7 +253,8 @@ public class RegistrationManager {
 	 * @return true or false value dictating whether the faculty was removed or not
 	 */
 	public boolean removeFacultyFromCourse(Course c, Faculty f) {
-		if(currentUser != null && currentUser.equals(registrar)) return f.getSchedule().removeCourseFromSchedule(c);
+		if(currentUser != null && currentUser.equals(registrar)) 
+			return f.getSchedule().removeCourseFromSchedule(c);
 		return false;
 	}
 	
@@ -255,7 +263,8 @@ public class RegistrationManager {
 	 * @param f the faculty member whos schedule will be reset
 	 */
 	public void resetFacultySchedule(Faculty f) {
-		if(currentUser != null && currentUser.equals(registrar)) f.getSchedule().resetSchedule();
+		if(currentUser != null && currentUser.equals(registrar)) 
+			f.getSchedule().resetSchedule();
 		
 	}
 	/**

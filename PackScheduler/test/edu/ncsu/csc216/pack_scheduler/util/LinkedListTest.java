@@ -55,7 +55,7 @@ class LinkedListTest {
 		LinkedList<String> list = new LinkedList<String>();
 		list.add("Two");
 		list.add("Four");
-		ListIterator temp = list.listIterator(1);
+		ListIterator<String> temp = list.listIterator(1);
 		assertTrue(temp.hasNext());
 		temp.next();
 		assertThrows(NoSuchElementException.class, () -> temp.next());
@@ -65,7 +65,16 @@ class LinkedListTest {
 		temp1.add("hello");
 		temp1.add("Four");
 		temp1.add("xyz");
-		ListIterator temp2 = temp1.listIterator(1);
+		ListIterator<String> temp1i = temp1.listIterator(1);
+		temp1i.next();
+		temp1i.previous();
+		temp1i.remove();
+		assertTrue("hello".equals(temp1.get(0)));
+		assertTrue("xyz".equals(temp1.get(1)));
+		assertEquals(2, temp1.size());
+
+
+		ListIterator<String> temp2 = temp1.listIterator(1);
 		temp.next();
 		assertEquals("hello", temp2.previous());
 		assertThrows(NullPointerException.class, () -> temp2.add(null));
@@ -74,6 +83,7 @@ class LinkedListTest {
 		assertEquals(-2, temp2.previousIndex());
 		assertThrows(IllegalStateException.class, () -> temp2.remove());
 		assertThrows(IllegalStateException.class, () -> temp2.set("fire"));
+		
 	}
 
 

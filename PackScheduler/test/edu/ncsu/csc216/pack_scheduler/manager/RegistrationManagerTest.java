@@ -11,7 +11,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import edu.ncsu.csc216.pack_scheduler.catalog.CourseCatalog;
+import edu.ncsu.csc216.pack_scheduler.course.Course;
 import edu.ncsu.csc216.pack_scheduler.directory.StudentDirectory;
+import edu.ncsu.csc216.pack_scheduler.user.Faculty;
 import edu.ncsu.csc216.pack_scheduler.user.Student;
 import edu.ncsu.csc216.pack_scheduler.user.schedule.Schedule;
 
@@ -52,6 +54,34 @@ public class RegistrationManagerTest {
 		} catch (IOException e) {
 			throw new IllegalArgumentException("Cannot process properties file.");
 		}
+	}
+	
+	/**
+	 * Tests faculty functionality in RegistrationManager.
+	 */
+	@Test
+	public void testFaculty() {
+		Properties prop = new Properties();
+		
+		try (InputStream input = new FileInputStream(PROP_FILE)) {
+			prop.load(input);
+			
+			registrarUsername = prop.getProperty("id");
+			registrarPassword = prop.getProperty("pw");
+		} catch (IOException e) {
+			throw new IllegalArgumentException("Cannot process properties file.");
+		}
+		Faculty f = new Faculty("a", "b", "sesmith5", "email@email.email", "e", 2);
+		Course c1 = new Course("CSC216", "Software Development Fundamentals", "001",
+				3, null, 50, "MW", 1330, 1445);
+		assertFalse(manager.addFacultyToCourse(c1, f));
+		assertFalse(manager.removeFacultyFromCourse(c1, f));
+		manager.login("id", "pw");
+		assertTrue(manager.addFacultyToCourse(c1, f));
+		assertTrue(manager.removeFacultyFromCourse(c1, f));
+		assertTrue(manager.addFacultyToCourse(c1, f));
+		manager.resetFacultySchedule(f);
+		assertEquals(0, f.getSchedule().getScheduledCourses().length);
 	}
 	
 	/**

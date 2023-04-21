@@ -216,9 +216,9 @@ public class LinkedListRecursive<E> {
 			return true;
 		}
 		ListNode backup = front;
-		
+		boolean rtn = removeP(stuff);
 		this.front = backup;
-		return removeP(stuff);
+		return rtn;
 	}
 	
 	private boolean removeP(E stuff) {

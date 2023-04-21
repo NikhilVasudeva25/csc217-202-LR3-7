@@ -32,8 +32,8 @@ public class Faculty extends User {
 	 * Constructs a Faculty Object
 	 * @param a The first name of the Faculty member
 	 * @param b The last name of the Faculty member
-	 * @param c The UnityId of the Faculty member
 	 * @param d The email of the Faculty member
+	 * @param id The unity id of the Faculty member
 	 * @param e The password of the Faculty member
 	 * @param f The maximum number of Courses that a Faculty has
 	 */
@@ -94,12 +94,16 @@ public class Faculty extends User {
 	
 	/**
 	 * Getter method for the FacultySchedule stored in the faculty object
-	 * @return The facutly Schedule.
+	 * @return The faculty Schedule.
 	 */
 	public FacultySchedule getSchedule() {
 		return schedule;
 	}
-	
+	/**
+	 * Checks if the schedule is crossing the limit of the maximum number of courses a Faculty member
+	 * can partake in
+	 * @return boolean value dictating if schedule is overloaded or not
+	 */
 	public boolean isOverloaded() {
 		return schedule.getNumScheduledCourses() > maxCourses;
 	}

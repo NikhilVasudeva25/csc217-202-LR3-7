@@ -26,7 +26,7 @@ public class LinkedListRecursive<E> {
 	 * @return true if size = 0
 	 */
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 	
 	

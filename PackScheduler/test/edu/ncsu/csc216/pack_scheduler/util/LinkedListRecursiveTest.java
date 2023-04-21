@@ -83,8 +83,8 @@ public class LinkedListRecursiveTest {
 	/**
 	 * Tests the methods and constructors in ListNode
 	 */
-	
+	@Test
 	public void test() {
-		
+		//ListNode Tests
 	}
 }

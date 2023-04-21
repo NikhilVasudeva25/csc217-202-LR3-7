@@ -238,6 +238,7 @@ public class RegistrationManager {
 	 * Adds the course to the faculty's schedule if the current user is registrar
 	 * @param c course to be added
 	 * @param f faculty that the course will be given to
+	 * @return boolean value saying if course was added or not
 	 */
 	public boolean addFacultyToCourse(Course c, Faculty f) {
 		if(currentUser != null && currentUser.equals(registrar)) {
@@ -251,6 +252,7 @@ public class RegistrationManager {
 	 * Removes the given course from the faculty's schedule
 	 * @param c course to be removed
 	 * @param f faculty to have their course removed
+	 * @return true or false value dictating whether the faculty was removed or not
 	 */
 	public boolean removeFacultyFromCourse(Course c, Faculty f) {
 		if(currentUser != null && currentUser.equals(registrar)) {

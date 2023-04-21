@@ -11,15 +11,15 @@ Lab 11
 
 - **Update Faculty, Course, CourseRecordIO.** | **Owner:** wyu5, mdwest3, navasude4 **Due:** 4/20/2023, **Status:** Complete
 
-- **Test FacultySchedule, Faculty, Course, CourseRecordIO **| **Owner:** wyu5, navasudeva, mdwest3 **Due:** 4/20/2023, **Status:** PENDING
+- **Test FacultySchedule, Faculty, Course, CourseRecordIO **| **Owner:** wyu5, navasudeva, mdwest3 **Due:** 4/20/2023, **Status:** Complete
 
-- **Update and test RegistrationManager **| **Owner:** mdwest3, navasudeva4 **Due:** 4/20/2023, **Status:** PENDING
+- **Update and test RegistrationManager **| **Owner:** mdwest3, navasudeva4 **Due:** 4/20/2023, **Status:** Complete
 
-- **Static analysis **| **Owner:** wyu5, navasude4, mdwest3 **Due:** 4/20/2023, **Status:** PENDING
+- **Static analysis **| **Owner:** wyu5, navasude4, mdwest3 **Due:** 4/20/2023, **Status:** Complete
 
 - **Javadocumentation.**| **Owner:** wyu5 **Due:** 4/20/2023, **Status:** PENDING
 
-- **Complete the ReadMe in GitHub.**| **Owner:** wyu5, nvasude4, mdwest3 **Due:** 4/20/2023, **Status:** PENDING
+- **Complete the ReadMe in GitHub.**| **Owner:** wyu5, nvasude4, mdwest3 **Due:** 4/20/2023, **Status:** Complete
 
 # csc217-202-LR3-7
 Lab 10

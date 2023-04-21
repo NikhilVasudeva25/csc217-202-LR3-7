@@ -5,6 +5,7 @@ package edu.ncsu.csc216.pack_scheduler.directory;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -94,6 +95,16 @@ public class FacultyDirectoryTest {
 		assertEquals("Sam", temp[0][0]);
 		assertEquals("Smith", temp[0][1]);
 		assertEquals("ssmith4", temp[0][2]);
+	}
+	
+	/**
+	 * Tests the removeFaculty() method in FacultyDirectory
+	 */
+	@Test
+	public void testRemoveFaculty() {
+		FacultyDirectory n = new FacultyDirectory();
+		n.addFaculty("Sam", "Smith", "ssmith4", "ssmith4@ncsu.edu", "sm123", "sm123", 2);
+		assertTrue(n.removeFaculty("ssmith4"));
 	}
 	
 	/**

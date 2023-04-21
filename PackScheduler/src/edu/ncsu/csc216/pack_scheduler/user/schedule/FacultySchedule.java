@@ -31,8 +31,10 @@ public class FacultySchedule {
 	 */
 	public boolean addCourseToSchedule(Course course) {
 		for (int i = 0; i < schedule.size(); i++) {
-			if (schedule.get(i).isDuplicate(course) && schedule.get(i).getSection().equals(course.getSection())) {
-				throw new IllegalArgumentException("Already assigned " + course.getName());
+			if (schedule.get(i).isDuplicate(course)) {
+				if (schedule.get(i).getSection().equals(course.getSection())) {
+					throw new IllegalArgumentException("Already assigned " + course.getName());
+				}
 			}
 			try {
 				schedule.get(i).checkConflict(course);
@@ -56,9 +58,13 @@ public class FacultySchedule {
 	 * @return true if added
 	 */
 	public boolean removeCourseFromSchedule(Course course) {
-		if (schedule.remove(course)) {
-			course.setInstructorId(null);
-			return true;
+		try {
+			if (schedule.remove(course)) {
+				course.setInstructorId(null);
+				return true;
+			}
+		} catch (NullPointerException e) {
+			return false;
 		}
 		return false;
 	}

@@ -83,7 +83,7 @@ public class CourseRecordIO {
 		
 		try {
 			FacultyDirectory f = new FacultyDirectory();
-			
+			f.loadFacultyFromFile("test-files/faculty_records.txt");
 			name = lineReader.next();
 			title = lineReader.next();
 			section = lineReader.next();
@@ -114,11 +114,11 @@ public class CourseRecordIO {
 			}
 			lineReader.close();
 			if (f.getFacultyById(instructorId) != null) {
-				Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+				Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays, startTime, endTime);
 				f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
 				return c;
 			} else {
-				return new Course(name, title, section, credits, null, enrollmentCap, meetingDays);
+				return new Course(name, title, section, credits, null, enrollmentCap, meetingDays, startTime, endTime);
 			}
 			
 		} catch (Exception e) {

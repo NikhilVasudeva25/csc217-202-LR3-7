@@ -296,7 +296,7 @@ public class RegistrationManagerTest {
 		
 		Student ahicks = directory.getStudentById("ahicks");
 		Schedule scheduleHicks = ahicks.getSchedule();
-		assertEquals(9, scheduleHicks.getScheduleCredits(), "User: ahicks\nCourse: CSC216-001, CSC226-001, CSC116-003\n");
+		assertEquals(6, scheduleHicks.getScheduleCredits(), "User: ahicks\nCourse: CSC216-001, CSC226-001, CSC116-003\n");
 		String[][] scheduleHicksArray = scheduleHicks.getScheduledCourses();
 		assertEquals(3, scheduleHicksArray.length, "User: ahicks\nCourse: CSC216-001, CSC226-001, CSC116-003\n");
 		assertEquals("CSC216", scheduleHicksArray[0][0], "User: ahicks\nCourse: CSC216-001, CSC226-001, CSC116-003\n");

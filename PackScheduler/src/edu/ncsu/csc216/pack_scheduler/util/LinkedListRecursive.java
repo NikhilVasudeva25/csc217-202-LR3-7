@@ -182,7 +182,7 @@ public class LinkedListRecursive<E> {
 	 * @return The elment at the specified index.
 	 */
 	private E removeP(int idx) {
-		if(idx == 1) {
+		if(idx == 0) {
 			E rtn = front.data;
 			front.next = front.next.next;
 			return rtn;

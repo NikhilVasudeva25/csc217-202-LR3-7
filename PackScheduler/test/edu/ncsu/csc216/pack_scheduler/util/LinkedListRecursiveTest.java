@@ -71,7 +71,7 @@ public class LinkedListRecursiveTest {
 		assertFalse(temp.contains("hello2"));
 	}
 	/**
-	 * Tests the size() method in LinkedRecurisveList
+	 * Tests the size() method in LinkedRecurisveList.
 	 */
 	@Test
 	public void testSize() {

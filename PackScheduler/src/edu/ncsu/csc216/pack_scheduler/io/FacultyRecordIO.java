@@ -56,7 +56,7 @@ public class FacultyRecordIO {
 		try (PrintWriter out = new PrintWriter(new FileOutputStream(fileName))) {
 			for (int a = 0; a < list.size(); a++) out.println(list.get(a).toString());
 		} catch (FileNotFoundException e) {
-			throw new IOException();
+			throw new IOException();	
 		}
 		
 		

@@ -69,62 +69,56 @@ public class CourseRecordIO {
 	 * @throws IllegalArgumentException if the line read is formatted incorrectly
 	 */
     private static Course readCourse(String nextLine) {
-		Scanner lineReader = new Scanner(nextLine);
-				lineReader.useDelimiter(",");
-		String name;
-		String title;
-		String section;
-		int credits;
-		String instructorId;
-		int enrollmentCap;
-		String meetingDays;
-		int startTime;
-		int endTime;
-		
-		try {
-			FacultyDirectory f = new FacultyDirectory();
-			f.loadFacultyFromFile("test-files/faculty_records.txt");
-			name = lineReader.next();
-			title = lineReader.next();
-			section = lineReader.next();
-			credits = lineReader.nextInt();
-			instructorId = lineReader.next();
-		
-			enrollmentCap = lineReader.nextInt();
-			meetingDays = lineReader.next();
-			if ("A".equals(meetingDays)) {
+    	try (Scanner lineReader = new Scanner(nextLine)) {
+					lineReader.useDelimiter(",");
+			String name;
+			String title;
+			String section;
+			int credits;
+			String instructorId;
+			int enrollmentCap;
+			String meetingDays;
+			int startTime;
+			int endTime;
+			
+			try {
+				FacultyDirectory f = new FacultyDirectory();
+				f.loadFacultyFromFile("test-files/faculty_records.txt");
+				name = lineReader.next();
+				title = lineReader.next();
+				section = lineReader.next();
+				credits = lineReader.nextInt();
+				instructorId = lineReader.next();
+			
+				enrollmentCap = lineReader.nextInt();
+				meetingDays = lineReader.next();
+				if ("A".equals(meetingDays)) {
+					if (lineReader.hasNext()) {
+						throw new IllegalArgumentException("Invalid input.");
+					} else if (f.getFacultyById(instructorId) != null) {
+						Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+						f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
+						return c;
+					} else {
+						return new Course(name, title, section, credits, null, enrollmentCap, meetingDays);
+					}
+				}
+				startTime = lineReader.nextInt();
+				endTime = lineReader.nextInt();
 				if (lineReader.hasNext()) {
-					lineReader.close();
 					throw new IllegalArgumentException("Invalid input.");
-				} else if (f.getFacultyById(instructorId) != null) {
-					Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays);
+				}
+				if (f.getFacultyById(instructorId) != null) {
+					Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays, startTime, endTime);
 					f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
-					lineReader.close();
 					return c;
 				} else {
-					lineReader.close();
-					return new Course(name, title, section, credits, null, enrollmentCap, meetingDays);
+					return new Course(name, title, section, credits, null, enrollmentCap, meetingDays, startTime, endTime);
 				}
-			}
-			startTime = lineReader.nextInt();
-			endTime = lineReader.nextInt();
-			if (lineReader.hasNext()) {
-				lineReader.close();
-				throw new IllegalArgumentException("Invalid input.");
-			}
-			lineReader.close();
-			if (f.getFacultyById(instructorId) != null) {
-				Course c = new Course(name, title, section, credits, instructorId, enrollmentCap, meetingDays, startTime, endTime);
-				f.getFacultyById(instructorId).getSchedule().addCourseToSchedule(c);
-				return c;
-			} else {
-				return new Course(name, title, section, credits, null, enrollmentCap, meetingDays, startTime, endTime);
-			}
-			
-		} catch (Exception e) {
-			lineReader.close();
-			throw new IllegalArgumentException("Invalid input."); }
-		
+				
+			} catch (Exception e) {
+				throw new IllegalArgumentException("Invalid input."); }
+    	}
 	}
 
 	/**

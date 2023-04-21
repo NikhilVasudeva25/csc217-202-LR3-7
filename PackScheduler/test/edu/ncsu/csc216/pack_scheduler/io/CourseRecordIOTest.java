@@ -20,6 +20,26 @@ public class CourseRecordIOTest {
 	/** Checks if the OS running the test is Windows for tests involving the filesystem */
 	private static final boolean IS_WINDOWS = System.getProperty("os.name").contains("Windows");
 
+	
+	/**
+	 * Tests if writing course records works as intended
+	 */
+	@Test
+	void testWriteCourseRecords() {
+		try {
+			SortedList<Course> c1 = CourseRecordIO.readCourseRecords("test-files/course_records.txt");
+			CourseRecordIO.writeCourseRecords("test-files/actual_course_records.txt", c1);
+			SortedList<Course> c2 = CourseRecordIO.readCourseRecords("test-files/actual_course_records.txt");
+			for (int a = 0; a < c2.size(); a++) {
+				assertTrue(c1.get(a).getName().equals(c2.get(a).getName()));
+			}
+
+			
+		} catch (Exception e) {
+			fail(e.getMessage());
+		}
+	}
+	
 	/**
 	 * This method tests the readCourseRecords method in StudentRecordIO to see 
 	 * if it will throw the correct exception error, and properly
